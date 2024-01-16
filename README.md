@@ -74,14 +74,14 @@ ME Senior Design Barktographers Project - Software Repo
 
 #### PI TERMINAL ####
 
-*source workspace
+* source workspace
 ```
   source /opt/ros/noetic/setup.bash
 ```
 ```
   source /home/ubuntu/catkin_ws/devel/setup.bash
 ```
-*Launch RealSense Camera
+* Launch RealSense Camera
 ```
   cd catkin_ws
 ```
