@@ -2,6 +2,7 @@
 ME Senior Design Barktographers Project - Software Repo
 
 **Initial Setup**
+
 Install RealSense SDK 2.0 (Follow install instructions on site)
   https://dev.intelrealsense.com/docs/compiling-librealsense-for-linux-ubuntu-guide
 
