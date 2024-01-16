@@ -9,25 +9,25 @@ ME Senior Design Barktographers Project - Software Repo
 
 * Install PointCloud Library package
 ```
-  sudo apt-get install ros-noetic-pcl-ros
+sudo apt-get install ros-noetic-pcl-ros
 ```
 * Install ros wrapper for realsense
 ```
-  sudo apt-get install ros-noetic-realsense2-camera
+sudo apt-get install ros-noetic-realsense2-camera
 ```
 ```
-  sudo apt-get install ros-noetic-realsense2-description
+sudo apt-get install ros-noetic-realsense2-description
 ```
 * Install transform package
 ```
-  sudo apt-get install ros-noetic-tf2-ros
+sudo apt-get install ros-noetic-tf2-ros
 ```
 * Clone the realsense ros1 repo package
 ```
-  cd catkin_ws
+cd catkin_ws
 ```
 ```  
-  git clone https://github.com/IntelRealSense/realsense-ros.git
+git clone https://github.com/IntelRealSense/realsense-ros.git
 ```
 
 
@@ -43,37 +43,37 @@ ME Senior Design Barktographers Project - Software Repo
 
 * On Pi, check network configuration
 ```
-  ip a
+ip a
 ```
 
 * On laptop - ping Pi to see if it is connected to network (look for data being transmitted after following command)
 ```  
-  ping 192.168.1.120
+ping 192.168.1.120
 ```
 * ssh into the Pi via laptop
 ```  
-  ssh ubuntu@192.168.1.120
+ssh ubuntu@192.168.1.120
 ```
 ```  
-  dogmap407
+dogmap407
 ```
 
 
 #### IN PI TERMINAL (Pi IP) ####
 ```  
-  export ROS_MASTER_URI=http://192.168.1.120:11311
+export ROS_MASTER_URI=http://192.168.1.120:11311
 ```
 ```  
-  export ROS_IP=192.168.1.120
+export ROS_IP=192.168.1.120
 ```
 
 
 #### IN LAPTOP TERMINAL (Computer IP) ####
 ```
-  export ROS_MASTER_URI=http://192.168.1.120:11311
+export ROS_MASTER_URI=http://192.168.1.120:11311
 ```
 ```  
-  export ROS_IP=192.168.1.154
+export ROS_IP=192.168.1.154
 ```
 
 
@@ -81,23 +81,23 @@ ME Senior Design Barktographers Project - Software Repo
 
 * source workspace
 ```
-  source /opt/ros/noetic/setup.bash
+source /opt/ros/noetic/setup.bash
 ```
 ```
-  source /home/ubuntu/catkin_ws/devel/setup.bash
+source /home/ubuntu/catkin_ws/devel/setup.bash
 ```
 * Launch RealSense Camera
 ```
-  cd catkin_ws
+cd catkin_ws
 ```
 ```
-  roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
+roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
 ```
 
 
 #### LAPTOP TERMINAL ####
 ```
-  rviz
+rviz
 ```  
 * Under displays
 
@@ -114,14 +114,14 @@ ME Senior Design Barktographers Project - Software Repo
 
 * terminal
 ```
-  cd catkin_ws
+cd catkin_ws
 ```
 ```  
-  roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
+roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
 ```
 * additional terminal
 ```
-  rviz
+rviz
 ```  
 * Under displays
 
