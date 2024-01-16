@@ -33,6 +33,8 @@ ME Senior Design Barktographers Project - Software Repo
 
 
 
+
+
 ### RealSense on Pi and Laptop ###
 
 * Plug in RealSense and external keyboard to Pi, connect pi to external monitor, boot Pi
@@ -50,6 +52,8 @@ ME Senior Design Barktographers Project - Software Repo
 ```  
   dogmap407
 ```
+
+
 #### IN PI TERMINAL (Pi IP) ####
 ```  
   export ROS_MASTER_URI=http://192.168.1.186:11311
@@ -57,6 +61,8 @@ ME Senior Design Barktographers Project - Software Repo
 ```  
   export ROS_IP=192.168.1.186
 ```
+
+
 #### IN LAPTOP TERMINAL (Computer IP) ####
 ```
   export ROS_MASTER_URI=http://192.168.1.186:11311
@@ -64,6 +70,7 @@ ME Senior Design Barktographers Project - Software Repo
 ```  
   export ROS_IP=192.168.1.154
 ```
+
 
 #### PI TERMINAL ####
 
@@ -81,6 +88,7 @@ ME Senior Design Barktographers Project - Software Repo
 ```
   roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
 ```
+
 
 #### LAPTOP TERMINAL ####
 ```
