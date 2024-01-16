@@ -123,13 +123,7 @@ roslaunch realsense2_camera opensource_tracking.launch
 ```
 rosrun tf static_transform_publisher 0 0 0 0 0 0 odom map 100
 ```  
-* Under displays
 
-  Fixed Frame - select camera_link
-  
-  add Image - select image topic /camera/color/image_raw
-  
-  add PointCloud2 - topic /camera/depth/color/points
 
 
 
