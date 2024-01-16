@@ -117,11 +117,11 @@ rviz
 cd catkin_ws
 ```
 ```  
-roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
+roslaunch realsense2_camera opensource_tracking.launch
 ```
 * additional terminal
 ```
-rviz
+rosrun tf static_transform_publisher 0 0 0 0 0 0 odom map 100
 ```  
 * Under displays
 
