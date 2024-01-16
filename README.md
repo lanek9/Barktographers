@@ -41,13 +41,18 @@ ME Senior Design Barktographers Project - Software Repo
 
 * Once logged into Pi, connect to WiFi network
 
+* On Pi, check network configuration
+```
+  ip a
+```
+
 * On laptop - ping Pi to see if it is connected to network (look for data being transmitted after following command)
 ```  
-  ping 192.168.1.186
+  ping 192.168.1.120
 ```
 * ssh into the Pi via laptop
 ```  
-  ssh ubuntu@192.168.1.186
+  ssh ubuntu@192.168.1.120
 ```
 ```  
   dogmap407
@@ -56,16 +61,16 @@ ME Senior Design Barktographers Project - Software Repo
 
 #### IN PI TERMINAL (Pi IP) ####
 ```  
-  export ROS_MASTER_URI=http://192.168.1.186:11311
+  export ROS_MASTER_URI=http://192.168.1.120:11311
 ```
 ```  
-  export ROS_IP=192.168.1.186
+  export ROS_IP=192.168.1.120
 ```
 
 
 #### IN LAPTOP TERMINAL (Computer IP) ####
 ```
-  export ROS_MASTER_URI=http://192.168.1.186:11311
+  export ROS_MASTER_URI=http://192.168.1.120:11311
 ```
 ```  
   export ROS_IP=192.168.1.154
