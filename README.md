@@ -22,12 +22,13 @@ sudo apt-get install ros-noetic-realsense2-description
 ```
 sudo apt-get install ros-noetic-tf2-ros
 ```
-* Clone the realsense ros1 repo package
+* Clone the ROS Wrapper for Intel RealSense Devices
 ```
 cd catkin_ws
 ```
+Clone **ros1-legacy** branch of IntelRealSense Repo
 ```  
-git clone https://github.com/IntelRealSense/realsense-ros.git
+git clone -b ros1-legacy https://github.com/IntelRealSense/realsense-ros.git
 ```
 
 
