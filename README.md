@@ -3,6 +3,9 @@ ME Senior Design Barktographers Project - Software Repo
 
 ## Initial Setup ##
 
+* Install ROS1 for Ubuntu 20.04
+  http://wiki.ros.org/noetic/Installation/Ubuntu
+
 * Install RealSense SDK 2.0 (Follow install instructions on site)
 
   https://dev.intelrealsense.com/docs/compiling-librealsense-for-linux-ubuntu-guide
