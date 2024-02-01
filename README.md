@@ -1,7 +1,7 @@
 # Barktographers #
 ME Senior Design Barktographers Project - Software Repo
 
-### Initial Setup ###
+## Initial Setup ##
 
 * Install RealSense SDK 2.0 (Follow install instructions on site)
 
@@ -39,7 +39,7 @@ catkin_make
 
 
 
-### RealSense on Pi and Laptop ###
+## Run RealSense on Pi and Laptop ##
 
 * Plug in RealSense and external keyboard to Pi, connect pi to external monitor, boot Pi
 
@@ -112,7 +112,7 @@ rviz
   add PointCloud2 - topic /camera/depth/color/points
   
 
-### RealSense on Laptop Only ###
+## Run RealSense on Laptop Only ##
 
 * Plug in realsense to laptop
 
