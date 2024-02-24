@@ -6,14 +6,20 @@ import numpy as np
 from nav_msgs.msg import OccupancyGrid
 from geometry_msgs.msg import PoseStamped, Pose, Point
 from visualization_msgs.msg import Marker
+from std_msgs.msg import String
 from tf import TransformListener
 from queue import PriorityQueue
+
+room_pub = None
 
 class PathPlanner:
     def __init__(self):
         # Initialize the ROS node
-        rospy.init_node('path_planner')
+        rospy.init_node('path_planner', anonymous=True)
+        self.room_pub = rospy.Publisher('target_room', String, queue_size=10)
         self.listener = TransformListener()
+        
+
 
         # Load room coordinates from YAML file
         self.room_coords = self.load_room_coordinates("/home/lane/catkin_ws/src/Barktographers/camera_test/yaml/qr_coordinates.yaml")
@@ -35,10 +41,28 @@ class PathPlanner:
         # Initialize the path publisher
         self.path_publisher = rospy.Publisher('/path', Marker, queue_size=10)
 
+    def handle_user_input(self):
+        rate = rospy.Rate(10)  # 10 Hz
+        while not rospy.is_shutdown():
+            try:
+                room_number_input = input("Enter the room number you wish to navigate to (or 'exit' to quit): ")
+                if room_number_input.lower() == 'exit':
+                    rospy.signal_shutdown('User requested exit.')
+                else:
+                    self.room_pub.publish(String(room_number_input))
+                    rospy.loginfo(f"Published target room number: {room_number_input}")
+            except Exception as e:
+                rospy.logerr(f"Unexpected error in input thread: {e}")
+            rate.sleep()
+
     # Load room coordinates from YAML file
     def load_room_coordinates(self, filepath):
         with open(filepath, 'r') as file:
             return yaml.safe_load(file)
+  
+    def goal_reached_callback(msg):
+        rospy.loginfo("Goal destination reached.")
+        reached_goal_pub.publish(String("goal_reached"))
 
     # Callback function for map data
     def map_callback(self, msg):
@@ -164,6 +188,7 @@ class PathPlanner:
             world_path = [self.grid_to_world(point) for point in path]
             # Publish the path
             self.publish_path(world_path)
+            self.room_pub.publish(str(room_number))
         else:
             rospy.logwarn("No path found from the start to goal.")
             
@@ -207,16 +232,26 @@ class PathPlanner:
             try:
                 room_number_input = input("Enter the room number you wish to navigate to (or 'exit' to quit): ")
                 if room_number_input.lower() == 'exit':
-                    break  # Exit the loop if the user types 'exit'
-                room_number = int(room_number_input)
-                self.calculate_path_to_room(room_number)
+                    rospy.signal_shutdown('User requested exit.')
+                else:
+                    room_number = int(room_number_input)
+                    self.calculate_path_to_room(room_number)
+                    self.room_pub.publish(String(room_number_input))
+                    #rospy.loginfo(f"Published target room number: {room_number_input}")
             except ValueError:
                 rospy.logwarn("Invalid room number. Please enter a valid number.")
             except rospy.ROSInterruptException:
                 break  # Ensure clean exit on ROS interrupt
             except Exception as e:
                 rospy.logerr(f"Unexpected error: {e}")
+            except KeyboardInterrupt:
+                rospy.loginfo("Shutting down QR code scanner node.")  
+              
+                
+            self.room_pub.publish(String(room_number_input))
+            rospy.loginfo(f"Published target room number: {room_number_input}")
             rate.sleep()
+            
 
 if __name__ == '__main__':
     try:
