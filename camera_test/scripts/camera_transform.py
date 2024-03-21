@@ -6,6 +6,7 @@ from geometry_msgs.msg import TransformStamped, Vector3, Quaternion
 import tf2_geometry_msgs
 import yaml
 import tf_conversions  # For easy quaternion calculations
+from tf.transformations import quaternion_from_euler
 
 class CameraTFAdjuster:
     def __init__(self, file_path):
@@ -19,7 +20,8 @@ class CameraTFAdjuster:
         self.initial_orientation = None  # Placeholder for the initial orientation
 
         self.start_point = self.load_start_point(file_path)
-        self.target_frame = 'map'
+        self.base_frame = 'base_link'
+        self.target_frame = 'camera_link'
         self.source_frame = 'camera_link'
         self.start_point_camera_frame_id = 'start_point_camera'  # Unique frame ID for the start point
         # Flag to control the broadcasting loop
@@ -114,7 +116,7 @@ class CameraTFAdjuster:
             rospy.sleep(desired_update_frequency)
 
     def run(self):
-        rate = rospy.Rate(10)  # 10 Hz
+        rate = rospy.Rate(1)  # 1 Hz
         while not rospy.is_shutdown():
             #self.capture_initial_position()
             self.broadcast_start_point_transform()

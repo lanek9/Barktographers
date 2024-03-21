@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="the_dog">
+
+  <!-- Define a link with visual, collision, and inertial properties -->
+  <link name="base_link">
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://camera_test/urdf/meshes/dog.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://camera_test/urdf/meshes/dog.dae" />
+      </geometry>
+    </collision>
+  </link>
+
+</robot>
+
