@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>camera_test</name>
+  <version>0.1.0</version>
+  <description>Barktographers testing RealSense D455 camera</description>
+  
+  <maintainer email="lanekm1225@gmail.com">Katie Lane</maintainer>
+  <license>BSD</license>
+  <author email="lanekm1225@gmail.com">Katie Lane</author>
+  
+  
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <build_depend>message_generation</build_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  
+  <depend>eigen</depend>
+  <depend>image_transport</depend>
+  <depend>cv_bridge</depend>
+  <depend>nav_msgs</depend>
+  <depend>nodelet</depend>  
+  <depend>genmsg</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>message_runtime</depend>
+  <depend>tf</depend>
+  <depend>ddynamic_reconfigure</depend>
+  <depend>diagnostic_updater</depend>
+  <depend>librealsense2</depend>
+  
+  <exec_depend>message_generation</exec_depend>
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  
+</package>

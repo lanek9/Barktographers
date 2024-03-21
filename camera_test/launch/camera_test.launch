@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+
+<launch>
+    <node pkg="camera_test" type="plan_path3.py" name="plan_path3" output="screen" />
+    <node pkg="camera_test" type="qr_code_scanner.py" name="qr_code_scanner" output="screen">
+        <param name="yaml_file_path" value="/home/lane/catkin_ws/src/Barktographers/camera_test/yaml/qr_coordinates.yaml" />
+    </node>
+</launch>
