@@ -1,5 +1,8 @@
 # Barktographers #
-ME Senior Design Barktographers Project - Software Repo
+ME Senior Design Barktographers Project (2023-2024) - Software Repo
+
+
+
 
 ## Initial Setup ##
 
