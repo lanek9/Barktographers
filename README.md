@@ -16,22 +16,41 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
 
 
 
-      - **Rapsberry Pi Device:** Raspberry Pi 4
-      - **Operating System:** - Other general purpose OS - Ubuntu - Ubuntu Server 20.04 LTS (64-bit)
-      - **Storage:** - Mounted SD Card
+  - **Rapsberry Pi Device:**  Raspberry Pi 4
+  - **Operating System:**  Other general purpose OS - Ubuntu - Ubuntu Server 20.04 LTS (64-bit)
+  - **Storage:**  Mounted SD Card
   * Insert SD card into pi, need monitor, mouse and keyboard, plug in ethernet, power on 
   * login with username and password
-  * sudo dhclient eth0
-  * ping -c 4 google.com  to test internet access - if bytes are being reported, the ethernet is hooked up
-  * sudo apt-get update
-  * sudo apt-get upgrade
-  * sudo apt install ubuntu-desktop
-  * sudo reboot
 
+
+  Ensure ethernet is connected and working
+  ```
+  sudo dhclient eth0
+  ```
+  Test internet access - if bytes are being reported, the ethernet is hooked up
+  ```
+  ping -c 4 google.com  
+  ```
+  update
+  ```
+  sudo apt-get update
+  ```
+  upgrade
+  ```
+  sudo apt-get upgrade
+  ```
+  intall ubuntu desktop
+  ```
+  sudo apt install ubuntu-desktop
+  ```
+  reboot
+  ```
+  sudo reboot
+  ```
 
 
 -------------------------------------------------
-## Initial Setup ##
+## Initial ROS Setup ##
 
 * Install ROS1 for Ubuntu 20.04
   http://wiki.ros.org/noetic/Installation/Ubuntu
@@ -70,7 +89,7 @@ catkin_make
 
 
 
-
+-----------------------------------
 
 ## Run RealSense on Pi and Laptop ##
 
@@ -92,7 +111,7 @@ ping 192.168.1.120
 ssh ubuntu@192.168.1.120
 ```
 ```  
-dogmap407
+barktographers
 ```
 
 
