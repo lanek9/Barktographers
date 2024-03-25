@@ -17,7 +17,7 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
 
 
   - **Rapsberry Pi Device:**  Raspberry Pi 4
-  - **Operating System:**  Other general purpose OS - Ubuntu - Ubuntu Server 20.04 LTS (64-bit)
+  - **Operating System:**  Other general purpose OS - Ubuntu - **Ubuntu Server 20.04 LTS (64-bit)**
   - **Storage:**  Mounted SD Card
   * Insert SD card into pi, need monitor, mouse and keyboard, plug in ethernet, power on 
   * login with username and password
@@ -27,7 +27,7 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   ```
   sudo dhclient eth0
   ```
-  Test internet access - if bytes are being reported, the ethernet is hooked up
+  Test internet access - if bytes are being reported, the ethernet connection is working
   ```
   ping -c 4 google.com  
   ```
