@@ -47,7 +47,39 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   ```
   sudo reboot
   ```
-
+### Connect to WiFi on Pi ###
+  set wifi settings
+  ```
+  sudo nano /etc/netplan/50-cloud-init.yaml
+  ```
+50-cloud-init.yaml file
+```
+# This file is generated from information provided by the datasource. Changes
+# to it will not persist across an instance reboot. To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        eth0:
+            dhcp4: true
+            optional: true
+    version: 2
+    wifis:
+        wlan0:
+            dhcp4: true
+            optional: true
+            access-points:
+                "SSID_name":
+                    password: "WiFi_password"
+```
+  ```
+  sudo netplan apply
+  ```
+  ```
+  ping -c 4 google.com
+  ```
+ Output to ping: 64 bytes from ......
 
 -------------------------------------------------
 ## Initial ROS Setup ##
