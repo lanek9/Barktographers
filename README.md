@@ -6,11 +6,10 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
       https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
       > [!IMPORTANT]
       > Vital information required for users to attain success.
-
-      Start the imager
+* Start the imager
         ![Raspberry Pi Imager](https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/2X/1/1443a1624b2c3e4f48bc2ec18dbadbdfb052f636.png)
       
-       - Second level Rapsberry Pi Device: Raspberry Pi 4
+- Second level Rapsberry Pi Device: Raspberry Pi 4
  - Second level Operating System - Other general purpose OS - Ubuntu - Ubuntu Server 20.04 LTS (64-bit)
  - Second level Storage - Mounted SD Card
   * Insert SD card into pi, need monitor, mouse and keyboard, plug in ethernet, power on 
