@@ -1,11 +1,15 @@
 # Barktographers #
-ME Senior Design Barktographers Project (2023-2024) - Software Repo
+<br>
+ME Senior Design Barktographers Project (2023-2024) - Software Repo 
+<br>
+<br>
 
+----------------------------
 ## Setup Ubuntu on Pi ##
-- First level Flash Ubuntu on SD card
+- Flash Ubuntu on SD card
       https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
-      > [!IMPORTANT]
-      > Vital information required for users to attain success.
+> [!IMPORTANT]
+> Click the Raspberry Pi Imager for Ubuntu - this will automatically install the Imager
 * Start the imager
         ![Raspberry Pi Imager](https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/2X/1/1443a1624b2c3e4f48bc2ec18dbadbdfb052f636.png)
       
@@ -24,11 +28,9 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   * sudo apt install ubuntu-desktop
   * sudo reboot
 
-    
 
 
-
-
+-------------------------------------------------
 ## Initial Setup ##
 
 * Install ROS1 for Ubuntu 20.04
