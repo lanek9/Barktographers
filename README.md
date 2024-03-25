@@ -8,8 +8,12 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
       > Vital information required for users to attain success.
 
       Start the imager
-      ![Raspberry Pi Imager]
-  ![pi_imager](https://github.com/lanek9/Barktographers/assets/80050081/5517bf25-130b-45f5-98cf-781564f4dd9d)
+      ![Raspberry Pi Imager]![pi_imager](https://github.com/lanek9/Barktographers/assets/80050081/e80b21f9-5ad9-44cd-987c-2c26b4d6d847)
+        * - Second level Rapsberry Pi Device: Raspberry Pi 4
+        * - Second level Operating System - Other general purpose OS - Ubuntu - Ubuntu Server 20.04 LTS (64-bit)
+        * Storage - Mounted SD Card
+  * 
+
 
 
 
