@@ -5,7 +5,7 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
 * Flash Ubuntu on SD card
       https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
       > [!IMPORTANT]
-      > Click the Raspberry Pi Imager for Ubuntu link - it will download the imager.
+      > Vital information required for users to attain success.
 
       Start the imager
       ![Raspberry Pi Imager](C:\Users\lanek\Downloads\pi_imager.png)
