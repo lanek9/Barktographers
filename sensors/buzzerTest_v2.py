@@ -8,7 +8,7 @@ pin = 17
 
 GPIO.setwarnings(False) # Ignore warning for now
 GPIO.setmode(GPIO.BOARD) # Use physical pin numbering
-GPIO.setup(9, GPIO.OUT, initial=GPIO.LOW) # Set pin 8 to be an output pin and set initial value to low (off)
+GPIO.setup(pin# sudo apt install python3-gpiozero, GPIO.OUT, initial=GPIO.LOW) # Set pin 8 to be an output pin and set initial value to low (off)
 
 while True: # Run forever
  GPIO.output(pin, GPIO.HIGH) # Turn on
