@@ -81,6 +81,23 @@ network:
   ```
  Output to ping: 64 bytes from ......
 
+ **OR**
+ ```
+ sudo nano /etc/wpa_supplicant/wpa_supplicant/conf
+ ```
+ ```
+ network={
+ ssid="EagleNet"
+ key_mgmt=NONE
+}
+```
+```
+sudo dhclient wlan0
+```
+```
+ping -c 4 google.com)
+```
+
 -------------------------------------------------
 ## Initial ROS Setup ##
 
