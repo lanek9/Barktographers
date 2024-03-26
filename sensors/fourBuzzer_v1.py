@@ -1,3 +1,6 @@
+# sudo apt-get install python-rpi.gpio python3-rpi.gpio
+# To install python3 gpio library
+
 import RPi.GPIO as GPIO # Import Raspberry Pi GPIO library
 from time import sleep # Import the sleep function from the time module
 
