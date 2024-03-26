@@ -19,17 +19,14 @@ while True: # Run forever
  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  sleep(1) # Sleep for 1 second
  GPIO.output(lBuzz, GPIO.LOW) # Turn off
- sleep(1) # Sleep for 1 second
 
  GPIO.output(lmBuzz, GPIO.HIGH) # Turn on
  sleep(2) # Sleep for 1 second
  GPIO.output(lmBuzz, GPIO.LOW) # Turn off
- sleep(1) # Sleep for 1 second
 
  GPIO.output(rmBuzz, GPIO.HIGH) # Turn on
  sleep(2) # Sleep for 1 second
  GPIO.output(rmBuzz, GPIO.LOW) # Turn off
- sleep(1) # Sleep for 1 second
 
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
  sleep(1) # Sleep for 1 second
