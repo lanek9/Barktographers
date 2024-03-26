@@ -23,36 +23,36 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   * login with username and password
 
 
-  Ensure ethernet is connected and working
+* Ensure ethernet is connected and working
   ```
   sudo dhclient eth0
   ```
-  Test internet access - if bytes are being reported, the ethernet connection is working
+* Test internet access - if bytes are being reported, the ethernet connection is working
   ```
   ping -c 4 google.com  
   ```
-  update
+* update
   ```
   sudo apt-get update
   ```
-  upgrade
+* upgrade
   ```
   sudo apt-get upgrade
   ```
-  intall ubuntu desktop
+* intall ubuntu desktop
   ```
   sudo apt install ubuntu-desktop
   ```
-  reboot
+* reboot
   ```
   sudo reboot
   ```
 ### Connect to WiFi on Pi ###
-  set wifi settings
+*  set wifi settings
   ```
   sudo nano /etc/netplan/50-cloud-init.yaml
   ```
-50-cloud-init.yaml file
+* 50-cloud-init.yaml file
 ```
 # This file is generated from information provided by the datasource. Changes
 # to it will not persist across an instance reboot. To disable cloud-init's
@@ -73,15 +73,17 @@ network:
                 "SSID_name":
                     password: "WiFi_password"
 ```
+* apply wifi settings  
   ```
   sudo netplan apply
   ```
+* test connection
   ```
   ping -c 4 google.com
   ```
- Output to ping: 64 bytes from ......
+ * Output to ping: 64 bytes from ......
 
- **OR**
+ **OR - Change settings through wpa supplicant**
  ```
  sudo nano /etc/wpa_supplicant/wpa_supplicant/conf
  ```
