@@ -6,22 +6,23 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
 
 ----------------------------
 ## Setup Ubuntu on Pi ##
-- Flash Ubuntu on SD card
+- Flash Ubuntu on SD card <br>
       https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview
 > [!IMPORTANT]
 > Click the Raspberry Pi Imager for Ubuntu - this will automatically install the Imager
+<br>
+<br>
+
 * Start the imager
         ![Raspberry Pi Imager](https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/2X/1/1443a1624b2c3e4f48bc2ec18dbadbdfb052f636.png)
       
-
-
-
   - **Rapsberry Pi Device:**  Raspberry Pi 4
   - **Operating System:**  Other general purpose OS - Ubuntu - **Ubuntu Server 20.04 LTS (64-bit)**
   - **Storage:**  Mounted SD Card
   * Insert SD card into pi, need monitor, mouse and keyboard, plug in ethernet, power on 
   * login with username and password
 
+<br>
 
 * Ensure ethernet is connected and working
   ```
@@ -39,7 +40,7 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   ```
   sudo apt-get upgrade
   ```
-* intall ubuntu desktop
+* intall full ubuntu desktop
   ```
   sudo apt install ubuntu-desktop
   ```
@@ -52,7 +53,7 @@ ME Senior Design Barktographers Project (2023-2024) - Software Repo
   ```
   sudo nano /etc/netplan/50-cloud-init.yaml
   ```
-* 50-cloud-init.yaml file
+* 50-cloud-init.yaml file    **(change SSID and password to your network and password names and ensure proper indentation in file)**
 ```
 # This file is generated from information provided by the datasource. Changes
 # to it will not persist across an instance reboot. To disable cloud-init's
@@ -82,15 +83,17 @@ network:
   ping -c 4 google.com
   ```
  * Output to ping: 64 bytes from ......
+<br>
+
 
  **OR - Change settings through wpa supplicant**
  ```
- sudo nano /etc/wpa_supplicant/wpa_supplicant/conf
+ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
  ```
  ```
  network={
- ssid="EagleNet"
- key_mgmt=NONE
+     ssid="EagleNet"
+     key_mgmt=NONE
 }
 ```
 ```
@@ -99,6 +102,7 @@ sudo dhclient wlan0
 ```
 ping -c 4 google.com)
 ```
+<br>
 
 -------------------------------------------------
 ## Initial ROS Setup ##
