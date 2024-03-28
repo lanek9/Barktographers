@@ -11,26 +11,40 @@ from time import sleep # Import the sleep function from the time module
 sensor = MCP3008(0)   # Define ir sensor read in
 
 # ---- Buzzers Setup ----
-lBuzz = 17
+lBuzz = 17    # Assigned according to GPIO numbering
 lmBuzz = 27
 rmBuzz = 22
 rBuzz = 23
 
+# GPIO Ground pins
+ground1 = 16   # Assigned according to GPIO numbering
+ground2 = 20
+ground3 = 21
+ground4 = 19
+
 GPIO.setwarnings(False) # Ignore warning
 GPIO.setmode(GPIO.BCM) # USe physical pin numbering
-GPIO.setup(lBuzz, GPIO.OUT, initial =GPIO.LOW) # Set pin to be an output and set initial value to low (off)
+
+# Set pin to be an output and set initial value to low (off)
+GPIO.setup(lBuzz, GPIO.OUT, initial =GPIO.LOW) 
 GPIO.setup(lmBuzz, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rmBuzz, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rBuzz, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground1, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground2, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground3, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground4, GPIO.OUT, initial =GPIO.LOW)
 
 
 # ---- Speaker Setup and Pin Designation ----
-lSpeak = 14
+lSpeak = 14  # Assigned according to GPIO numbering
 rSpeak = 15
 
 GPIO.setwarnings(False) # Ignore warning
 GPIO.setmode(GPIO.BCM) # USe physical pin numbering
-GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW) # Set pin to be an output and set initial value to low (off)
+
+# Set pin to be an output and set initial value to low (off)
+GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
 
 global BuzzL
@@ -51,8 +65,10 @@ if sensor.value < 0.9:
        BuzzR.stop(50)
    
        GPIO.output(lBuzz, GPIO.HIGH) # Turn on
+       GPIO.output(lmBuzz, GPIO.HIGH) # Turn on
        sleep(1) # Sleep for 1 second
        GPIO.output(lBuzz, GPIO.LOW) # Turn off
+       GPIO.output(lmBuzz, GPIO.LOW) # Turn off
        
        print(sensor.value)
        

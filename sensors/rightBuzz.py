@@ -11,12 +11,23 @@ lmBuzz = 27
 rmBuzz = 22
 rBuzz = 23
 
+# GPIO Ground pins
+ground1 = 16
+ground2 = 20
+ground3 = 21
+ground4 = 19
+
 GPIO.setwarnings(False) # Ignore warning
 GPIO.setmode(GPIO.BCM) # USe physical pin numbering
 GPIO.setup(lBuzz, GPIO.OUT, initial =GPIO.LOW) # Set pin to be an output and set initial value to low (off)
 GPIO.setup(lmBuzz, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rmBuzz, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rBuzz, GPIO.OUT, initial =GPIO.LOW)
+
+GPIO.setup(ground1, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground2, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground3, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(ground4, GPIO.OUT, initial =GPIO.LOW)
 
 
 while True: # Run forever
