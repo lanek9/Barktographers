@@ -2,6 +2,7 @@
 
 import rospy
 import numpy as np
+import cv2  # Import OpenCV
 from sensor_msgs.msg import Image
 from std_msgs.msg import Float32
 from cv_bridge import CvBridge, CvBridgeError
@@ -17,6 +18,9 @@ class DepthCalculatorNode:
         # Publisher for object distance
         self.distance_publisher = rospy.Publisher('/object_distance', Float32, queue_size=10)
         
+        # Publisher for depth image with overlay
+        self.image_publisher = rospy.Publisher('/camera/depth/overlay', Image, queue_size=10)  # New publisher for the overlay image
+        
         # Initialize CvBridge
         self.bridge = CvBridge()
 
@@ -25,41 +29,48 @@ class DepthCalculatorNode:
 
     def depth_callback(self, data):
         try:
-            # Convert ROS image message to OpenCV image
-            cv_image = self.bridge.imgmsg_to_cv2(data, desired_encoding='passthrough')
+            # Convert ROS image message to OpenCV image with depth information in millimeters
+            cv_depth_image = self.bridge.imgmsg_to_cv2(data, desired_encoding='passthrough')
 
-            # Convert depth values from millimeters to meters
-            cv_image_meters = cv_image * 0.001  # Assuming depth values are in millimeters, convert to meters
+            # Normalize the depth image to fall between 0 and 255 for visualization
+            cv_depth_image_normalized = cv2.normalize(cv_depth_image, None, 0, 255, cv2.NORM_MINMAX)
+            # Convert normalized image to 8-bit before applying the color map
+            cv_depth_image_normalized_8u = np.uint8(cv_depth_image_normalized)
+            # Apply color map to the normalized image for better visualization of depth
+            cv_depth_image_colored = cv2.applyColorMap(cv_depth_image_normalized_8u, cv2.COLORMAP_JET)
 
-            # Define a central region of interest (ROI)
-            height, width = cv_image.shape
-            central_width = width // 4  # Taking a central slice of 1/4th the total width
-            central_height = height // 4  # Taking a central slice of 1/4th the total height
+            # Convert depth values from millimeters to meters for calculations
+            cv_image_meters = cv_depth_image * 0.001
+
+            # Define a central region of interest (ROI) for distance calculation
+            height, width = cv_image_meters.shape
+            central_width = width // 4
+            central_height = height // 4
             roi = cv_image_meters[height//2 - central_height//2:height//2 + central_height//2,
-                   width//2 - central_width//2:width//2 + central_width//2]
+                              width//2 - central_width//2:width//2 + central_width//2]
 
-            # Log ROI values for debugging
-            rospy.loginfo(f"ROI values: {roi}")
-
-            # Filter the ROI to ignore values outside the 0 to 1.524 meters range
+            # Filter the ROI to ignore values outside a certain range (e.g., 0 to 1.524 meters)
             valid_distances = roi[(roi > 0) & (roi <= 1.524)]
-            rospy.loginfo(f"Valid distances: {valid_distances}")
 
             if valid_distances.size > 0:
-                # If there are valid distances, find the minimum
-                min_distance_in_roi = np.min(valid_distances)
-                rospy.loginfo(f"Minimum distance: {min_distance_in_roi}")
-                if min_distance_in_roi <= 1.524:  # Check if minimum distance is within 5 feet (1.524 meters)
-                    rospy.loginfo("STOP: Object detected within 5 feet directly in front of the camera.")
-                    self.distance_publisher.publish(min_distance_in_roi)
-                else:
-                    # If the minimum distance is greater than 5 feet, path is clear
-                    rospy.loginfo("Path clear. No object within 5 feet detected.")
-                    self.distance_publisher.publish(Float32(0))  # Optionally publish 0 or another value indicating no object within 5 feet
+                # Find the minimum distance within the ROI and convert it to inches
+                min_distance_in_roi_meters = np.min(valid_distances)
+                min_distance_in_roi_inches = min_distance_in_roi_meters * 39.3701
+
+                # Define the text to overlay (showing minimum distance in inches)
+                text = f"Object Distance: {min_distance_in_roi_inches:.2f} inches"
+                rospy.loginfo(text)
+                # Overlay the text on the colored depth image
+                cv2.putText(cv_depth_image_colored, text, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2)  # Black color for text
+
+                # Publish the modified depth image with the overlay
+                self.image_publisher.publish(self.bridge.cv2_to_imgmsg(cv_depth_image_colored, "bgr8"))
+
+                # Publish the minimum distance in inches
+                self.distance_publisher.publish(Float32(min_distance_in_roi_inches))
             else:
-                # If there are no valid distances within the range, indicate that the path is clear
-                rospy.loginfo("Path clear. No object within 5 feet detected.")
-                self.distance_publisher.publish(Float32(0))  # Optionally publish 0 or another value indicating no object within 5 feet
+                # Optionally publish 0 or another value indicating no object within the specified range
+                self.distance_publisher.publish(Float32(0))
 
         except CvBridgeError as e:
             rospy.logerr(f"CvBridge Error: {e}")
