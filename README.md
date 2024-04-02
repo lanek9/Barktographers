@@ -134,6 +134,13 @@ sudo apt-get install ros-noetic-tf2-ros
 sudo apt install ros-noetic-rtabmap-ros
 
 ```
+
+* Clone Robotics Pico Degree repo for navigation stack
+```
+cd catkin_ws/src
+git clone https://github.com/Soft-illusion/Robotics_PicoDegree.git
+```
+
 * Clone the ROS Wrapper for Intel RealSense Devices
 
 Download **ros1-legacy** Folder from Releases Tab
