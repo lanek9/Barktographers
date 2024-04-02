@@ -61,7 +61,7 @@ class DepthCalculatorNode:
                 text = f"Object Distance: {min_distance_in_roi_inches:.2f} inches"
                 rospy.loginfo(text)
                 # Overlay the text on the colored depth image
-                cv2.putText(cv_depth_image_colored, text, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2)  # Black color for text
+                cv2.putText(cv_depth_image_colored, text, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)  # White color for text
 
                 # Publish the modified depth image with the overlay
                 self.image_publisher.publish(self.bridge.cv2_to_imgmsg(cv_depth_image_colored, "bgr8"))
