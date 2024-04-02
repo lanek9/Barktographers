@@ -129,9 +129,8 @@ sudo apt-get install ros-noetic-realsense2-description
 ```
 sudo apt-get install ros-noetic-tf2-ros
 ```
-install rtabmap
+* Install rtabmap
 ```
-sudo apt install git cmake libqt4-dev libopencv-dev libpcl-dev
 sudo apt install ros-noetic-rtabmap-ros
 
 ```
