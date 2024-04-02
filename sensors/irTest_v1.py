@@ -7,4 +7,8 @@ sensor = MCP3008(0)
 
 while True:
   print(sensor.value)
+  
+  if sensor.value >0.5:
+   print("Too Close")
+   
   sleep(0.2)
