@@ -55,7 +55,7 @@ if __name__ == '__main__':
     metadata = load_metadata(json_file)
     
     # Specify the number of tags to generate
-    num_tags = 6  # Update this value as needed
+    num_tags = 7  # Update this value as needed
 
     # Generate ArUco tags with metadata
     tags_with_metadata = generate_aruco_tags_with_metadata(metadata, num_tags=num_tags)
