@@ -129,6 +129,12 @@ sudo apt-get install ros-noetic-realsense2-description
 ```
 sudo apt-get install ros-noetic-tf2-ros
 ```
+install rtabmap
+```
+sudo apt install git cmake libqt4-dev libopencv-dev libpcl-dev
+sudo apt install ros-noetic-rtabmap-ros
+
+```
 * Clone the ROS Wrapper for Intel RealSense Devices
 
 Download **ros1-legacy** Folder from Releases Tab
