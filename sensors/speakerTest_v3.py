@@ -18,7 +18,8 @@ GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW)
 global BuzzL
 global BuzzR
 freqL = 261 # middle C
-freqR = 175 # F below middle C
+# freqR = 195 # G below middle C
+# freqR = 175 # F below middle C
 BuzzL=GPIO.PWM(lSpeak,freqL)
 BuzzR=GPIO.PWM(rSpeak,freqR)
 
