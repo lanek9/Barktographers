@@ -1,8 +1,8 @@
+# Integrates only Left side
+
+# To install python3 gpio library
 # sudo apt-get install python-rpi.gpio python3-rpi.gpio
 # sudo apt install python3-gpiozero
-# To install python3 gpio library
-
-# Similar to v1 but pulses right most 
 
 import RPi.GPIO as GPIO # Import Raspberry Pi GPIO library
 from time import sleep # Import the sleep function from the time module
@@ -44,11 +44,11 @@ rSpeak = 15
 GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
 
-global BuzzL
+global BuzzL # Define global variables
 global BuzzR
 freqL = 261 # middle C
 freqR = 175 # F below middle C
-BuzzL=GPIO.PWM(lSpeak,freqL)
+BuzzL=GPIO.PWM(lSpeak,freqL)  # Define output frequency
 BuzzR=GPIO.PWM(rSpeak,freqR)
 
 
@@ -59,28 +59,28 @@ while True: # Run forever
    print(sensor.value)
    print("Left")
    # ------------- LEFT -----------------
-   GPIO.output(lBuzz, GPIO.HIGH) # Turn on	
-   BuzzL.start(50)
-   BuzzL.ChangeFrequency(freqL)
+   GPIO.output(lBuzz, GPIO.HIGH) # Turn on	buzzer
+   BuzzL.start(50)               # Turn on L picospeaker
+   BuzzL.ChangeFrequency(freqL) 
    sleep(.5) 
-   GPIO.output(lBuzz, GPIO.LOW) # Turn off
-   BuzzL.stop(50)
+   GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
+   BuzzL.stop(50)               # Stop L picospeaker
    sleep(.1)
  
-   GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-   BuzzL.start(50)
+   GPIO.output(lBuzz, GPIO.HIGH) # Turn on buzzer
+   BuzzL.start(50)               # Turn on L picospeaker
    BuzzL.ChangeFrequency(freqL)
    sleep(.5) 
-   GPIO.output(lBuzz, GPIO.LOW) # Turn off
-   BuzzL.stop(50)
+   GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
+   BuzzL.stop(50)               # Stop L picospeaker
    sleep(.1)
  
-   GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-   BuzzL.start(50)
+   GPIO.output(lBuzz, GPIO.HIGH) # Turn on buzzer
+   BuzzL.start(50)               # Turn on L picospeaker
    BuzzL.ChangeFrequency(freqL)
    sleep(.5) 
-   GPIO.output(lBuzz, GPIO.LOW) # Turn off
-   BuzzL.stop(50)
+   GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
+   BuzzL.stop(50)               # Stop L picospeaker
    sleep(1.5)
 
  
