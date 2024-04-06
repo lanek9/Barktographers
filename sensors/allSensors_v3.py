@@ -46,17 +46,17 @@ rSpeak = 15
 GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
 
-global BuzzL
-global BuzzR
+global lPicoSpeak
+global rPicoSpeak
 freqL = 261 # middle C
 freqR = 175 # F below middle C
-BuzzL=GPIO.PWM(lSpeak,freqL)
-BuzzR=GPIO.PWM(rSpeak,freqR)
+lPicoSpeak=GPIO.PWM(lSpeak,freqL)
+rPicoSpeak=GPIO.PWM(rSpeak,freqR)
 
 
 while True: # Run forever
-  BuzzR.stop(50)
-  BuzzL.stop(50)
+  rPicoSpeak.stop(50)
+  lPicoSpeak.stop(50)
 
  # ------------- LEFT -----------------
   if sensorL.value >0.5:
@@ -64,27 +64,27 @@ while True: # Run forever
     print("Left")
  
     GPIO.output(lBuzz, GPIO.HIGH) # Turn on	buzzer
-    BuzzL.start(50)               # Turn on L picospeaker
-    BuzzL.ChangeFrequency(freqL) 
+    lPicoSpeak.start(50)               # Turn on L picospeaker
+    lPicoSpeak.ChangeFrequency(freqL) 
     sleep(.5) 
     GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
-    BuzzL.stop(50)               # Stop L picospeaker
+    lPicoSpeak.stop(50)               # Stop L picospeaker
     sleep(.1)
  
     GPIO.output(lBuzz, GPIO.HIGH) # Turn on buzzer
-    BuzzL.start(50)               # Turn on L picospeaker
-    BuzzL.ChangeFrequency(freqL)
+    lPicoSpeak.start(50)               # Turn on L picospeaker
+    lPicoSpeak.ChangeFrequency(freqL)
     sleep(.5) 
     GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
-    BuzzL.stop(50)               # Stop L picospeaker
+    lPicoSpeak.stop(50)               # Stop L picospeaker
     sleep(.1)
  
     GPIO.output(lBuzz, GPIO.HIGH) # Turn on buzzer
-    BuzzL.start(50)               # Turn on L picospeaker
-    BuzzL.ChangeFrequency(freqL)
+    lPicoSpeak.start(50)               # Turn on L picospeaker
+    lPicoSpeak.ChangeFrequency(freqL)
     sleep(.5) 
     GPIO.output(lBuzz, GPIO.LOW) # Turn off buzzer
-    BuzzL.stop(50)               # Stop L picospeaker
+    lPicoSpeak.stop(50)               # Stop L picospeaker
     sleep(1.5)
 
 # ------------- RIGHT -----------------
@@ -93,35 +93,35 @@ while True: # Run forever
    print("Right")
    
    GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-   BuzzR.start(50)
-   BuzzR.ChangeFrequency(freqR)
+   rPicoSpeak.start(50)
+   rPicoSpeak.ChangeFrequency(freqR)
    sleep(.2) 
    GPIO.output(rBuzz, GPIO.LOW) # Turn off
-   BuzzR.stop(50)
+   rPicoSpeak.stop(50)
    sleep(.1)
  
    GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-   BuzzR.start(50)
-   BuzzR.ChangeFrequency(freqR)
+   rPicoSpeak.start(50)
+   rPicoSpeak.ChangeFrequency(freqR)
    sleep(.55) 
    GPIO.output(rBuzz, GPIO.LOW) # Turn off
-   BuzzR.stop(50)
+   rPicoSpeak.stop(50)
    sleep(.1)
  
    GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-   BuzzR.start(50)
-   BuzzR.ChangeFrequency(freqR)
+   rPicoSpeak.start(50)
+   rPicoSpeak.ChangeFrequency(freqR)
    sleep(.2) 
    GPIO.output(rBuzz, GPIO.LOW) # Turn off
-   BuzzR.stop(50)
+   rPicoSpeak.stop(50)
    sleep(.1)
  
    GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-   BuzzR.start(50)
-   BuzzR.ChangeFrequency(freqR)
+   rPicoSpeak.start(50)
+   rPicoSpeak.ChangeFrequency(freqR)
    sleep(.55) 
    GPIO.output(rBuzz, GPIO.LOW) # Turn off
-   BuzzR.stop(50)
+   rPicoSpeak.stop(50)
    sleep(1.5)
  
 # ------------- CENTER -----------------
@@ -133,25 +133,25 @@ while True: # Run forever
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  
- BuzzR.stop(50)
- BuzzL.start(50)
- BuzzL.ChangeFrequency(freqL)
+ rPicoSpeak.stop(50)
+ lPicoSpeak.start(50)
+ lPicoSpeak.ChangeFrequency(freqL)
  sleep(0.5)
- BuzzR.start(50)
- BuzzR.ChangeFrequency(freqR)
- BuzzL.stop(50)
+ rPicoSpeak.start(50)
+ rPicoSpeak.ChangeFrequency(freqR)
+ lPicoSpeak.stop(50)
  sleep(0.5)
- BuzzR.stop(50)
- BuzzL.start(50)
- BuzzL.ChangeFrequency(freqL)
+ rPicoSpeak.stop(50)
+ lPicoSpeak.start(50)
+ lPicoSpeak.ChangeFrequency(freqL)
  sleep(0.5)
- BuzzR.start(50)
- BuzzR.ChangeFrequency(freqR)
- BuzzL.stop(50)
+ rPicoSpeak.start(50)
+ rPicoSpeak.ChangeFrequency(freqR)
+ lPicoSpeak.stop(50)
  sleep(0.5)
- BuzzR.stop(50)
- BuzzL.start(50)
- BuzzL.ChangeFrequency(freqL)
+ rPicoSpeak.stop(50)
+ lPicoSpeak.start(50)
+ lPicoSpeak.ChangeFrequency(freqL)
  sleep(0.5)
 
  # Turn off buzzers and picospeakers
@@ -160,7 +160,7 @@ while True: # Run forever
  GPIO.output(rBuzz, GPIO.LOW) # Turn off
  GPIO.output(lBuzz, GPIO.LOW) # Turn off
  
- BuzzL.stop(50)
- BuzzR.stop(50)
+ lPicoSpeak.stop(50)
+ rPicoSpeak.stop(50)
  
  sleep(1.5)
