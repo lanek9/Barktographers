@@ -1,85 +1,64 @@
 #!/usr/bin/env python3
 
 import rospy
-from std_msgs.msg import String
-import json
-from pyzbar.pyzbar import decode
-import numpy as np
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
 import cv2
-import pyrealsense2 as rs
+import cv2.aruco as aruco
+import json
+import numpy as np
 
-target_room_number = None  # Global variable to store the target room number
+def load_metadata(json_file):
+    with open(json_file, 'r') as file:
+        data = json.load(file)
+    return {item["id"]: item for item in data["tags"]}
 
-def room_callback(msg):
-    global target_room_number
-    target_room_number = msg.data.strip()
-    rospy.loginfo(f"Received target room number: {target_room_number}")
+class ArucoAnnotator:
+    def __init__(self):
+        rospy.loginfo("Initializing ArucoAnnotator...")
+        self.bridge = CvBridge()
+        self.metadata = load_metadata('/home/lane/catkin_ws/src/Barktographers/camera_test/json/aruco_tags_info.json')
+        self.image_sub = rospy.Subscriber('/camera/color/image_raw', Image, self.image_callback)
+        self.annotated_image_pub = rospy.Publisher('/annotated_image', Image, queue_size=10)
+        self.aruco_dict = aruco.getPredefinedDictionary(aruco.DICT_6X6_250)
+        self.aruco_params = aruco.DetectorParameters_create()
+        
+        # Camera matrix and distortion coefficients from Script 1
+        self.camera_matrix = np.array([
+            [380.773284912109, 0, 318.193115234375],
+            [0, 379.7900390625, 238.795227050781],
+            [0, 0, 1]
+        ], dtype=np.float32)
+        self.dist_coeffs = np.array([-0.0563062429428101, 0.0664431601762772, 
+                                     -0.00116475310642272, -0.00079997256398, 
+                                     -0.0207314174622297], dtype=np.float32)
+        
+        # ArUco marker size in meters and offset correction from Script 1
+        self.marker_length = 0.09525
+        self.offset_correction = 0.0762    #0.0254
 
-def main():
-    global target_room_number
+    def image_callback(self, msg):
+        cv_image = self.bridge.imgmsg_to_cv2(msg, "bgr8")
+        corners, ids, _ = aruco.detectMarkers(cv_image, self.aruco_dict, parameters=self.aruco_params)
+        
+        if ids is not None:
+            aruco.drawDetectedMarkers(cv_image, corners, ids)
+            rvecs, tvecs, _ = aruco.estimatePoseSingleMarkers(corners, self.marker_length, self.camera_matrix, self.dist_coeffs)
+            for i, (rvec, tvec) in enumerate(zip(rvecs, tvecs)):
+                cv2.drawFrameAxes(cv_image, self.camera_matrix, self.dist_coeffs, rvec, tvec, self.marker_length * 0.5)
+                distance_meters = np.linalg.norm(tvec) - self.offset_correction
+                distance_inches = distance_meters * 39.3701
+                cv2.putText(cv_image, f"ID {ids[i][0]} Dist: {distance_inches:.2f}in", 
+                            (int(corners[i][0][0][0]), int(corners[i][0][0][1]) - 15), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+                # Optional: Include metadata annotation if needed
 
-    rospy.init_node('qr_code_scanner')
-    rospy.Subscriber('target_room', String, room_callback)
-
-    # Initialize RealSense pipeline
-    pipeline = rs.pipeline()
-    config = rs.config()
-    config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
-    pipeline.start(config)
-
-    rospy.loginfo("QR code scanner node initialized. Waiting for target room number...")
-
-    try:
-        while not rospy.is_shutdown():
-            # Wait for the target room number to be received
-            if target_room_number is None:
-                rospy.sleep(1)  # Sleep to wait for the target room number to be published
-                continue
-
-            #rospy.loginfo("Scanning for QR code...")
-
-            # Wait for the next set of frames
-            frames = pipeline.wait_for_frames()
-            color_frame = frames.get_color_frame()
-            if not color_frame:
-                continue
-
-            # Convert RealSense frame to a numpy array
-            color_image = np.asanyarray(color_frame.get_data())
-
-            # Display the color frame
-            cv2.imshow('RealSense Camera Stream', color_image)
-
-            # Decode QR code
-            decoded_objects = decode(color_image)
-
-            if decoded_objects:
-                rospy.loginfo("QR code(s) detected.")
-                for obj in decoded_objects:
-                    rospy.loginfo("Decoding QR code...")
-                    qr_data = json.loads(obj.data.decode('utf-8'))
-                    room_number = qr_data.get('Room')
-                    rospy.loginfo(f"Decoded QR code with room number: {room_number}")
-
-                    if room_number and str(room_number).strip() == target_room_number:
-                        rospy.loginfo(f"Scanned QR code matches the target room number: {target_room_number}. Destination reached.")
-                    elif room_number:
-                        rospy.loginfo(f"Scanned QR code does not match the target room number: {target_room_number}.")
-                    else:
-                        rospy.loginfo("QR code does not contain room information.")
-            #else:
-                #rospy.loginfo("No QR code detected.")
-
-            cv2.waitKey(1)  # Required to update the display
-            rospy.sleep(0.1)  # Sleep briefly to reduce CPU usage
-
-    except KeyboardInterrupt:
-        rospy.loginfo("Shutting down QR code scanner node.")
-    finally:
-        # Stop the RealSense pipeline and release resources
-        pipeline.stop()
-        cv2.destroyAllWindows()
+        annotated_image_msg = self.bridge.cv2_to_imgmsg(cv_image, "bgr8")
+        self.annotated_image_pub.publish(annotated_image_msg)
 
 if __name__ == '__main__':
-    main()
+    rospy.init_node('aruco_annotator')
+    annotator = ArucoAnnotator()
+    rospy.loginfo("ArucoAnnotator node is running")
+    rospy.spin()
 
