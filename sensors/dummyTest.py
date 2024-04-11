@@ -30,38 +30,77 @@ GPIO.setup(ground2, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(ground3, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(ground4, GPIO.OUT, initial =GPIO.LOW)
 
+# ---------------------- SPEAKER SETUP ------------------------
+# Define GPIO pins for picospeaker
+lSpeak = 14  # Assigned according to GPIO numbering
+rSpeak = 15
+
+# Set pin to be an output and set initial value to low (off)
+GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
+GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
+
+global BuzzL
+global BuzzR
+freqL = 261 # middle C
+freqR = 175 # F below middle C
+BuzzL=GPIO.PWM(lSpeak,freqL)
+BuzzR=GPIO.PWM(rSpeak,freqR)
+
 
 
 while True: # Run forever
+BuzzR.stop(50)
+BuzzL.stop(50)
 
  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
- sleep(.4) 
+ BuzzL.start(50)               # Turn on L picospeaker
+ BuzzL.ChangeFrequency(freqL) 
+ sleep(.55) 
  GPIO.output(lBuzz, GPIO.LOW) # Turn off
- sleep(.1)
+ sleep(.15)
  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
- sleep(.4) 
+ sleep(.55) 
  GPIO.output(lBuzz, GPIO.LOW) # Turn off
- sleep(.1)
+ sleep(.15)
  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
- sleep(.4) 
+ sleep(.55) 
  GPIO.output(lBuzz, GPIO.LOW) # Turn off
  sleep(1.5)
 
+
+
+ GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
- sleep(.5) 
+ sleep(.25) 
+ GPIO.output(lBuzz, GPIO.LOW) # Turn off
  GPIO.output(rBuzz, GPIO.LOW) # Turn off
- sleep(.1)
+ sleep(.08)
+ GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
- sleep(.2) 
+ sleep(.25) 
+ GPIO.output(lBuzz, GPIO.LOW) # Turn off
  GPIO.output(rBuzz, GPIO.LOW) # Turn off
- sleep(.1)
+ sleep(.08)
+ GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
- sleep(.5) 
+ sleep(.25) 
+ GPIO.output(lBuzz, GPIO.LOW) # Turn off 
  GPIO.output(rBuzz, GPIO.LOW) # Turn off
- sleep(.1)
+ sleep(.08)
+ GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
- sleep(.2) 
+ sleep(.25) 
+ GPIO.output(lBuzz, GPIO.LOW) # Turn off
+ GPIO.output(rBuzz, GPIO.LOW) # Turn off
+ sleep(.08)
+ GPIO.output(lBuzz, GPIO.HIGH) # Turn on
+ GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+ sleep(.25) 
+ GPIO.output(lBuzz, GPIO.LOW) # Turn off
  GPIO.output(rBuzz, GPIO.LOW) # Turn off
  sleep(1.5)
+ 
+ 
+ 
  
 
