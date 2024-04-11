@@ -43,7 +43,7 @@ class ArucoAnnotator:
                     tag_metadata = self.metadata[tag_id_str]
                     corner = corners[i][0]
                     top_left = tuple(corner[0].astype(int))
-                    cv2.putText(cv_image, f"ID: {tag_id}, Desc: {tag_metadata['description']}", top_left, cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+                    cv2.putText(cv_image, f"ID: {tag_id}, Desc: {tag_metadata['description']}", top_left, cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
                     rospy.loginfo(f"Annotated Tag ID: {tag_id}, Description: {tag_metadata['description']}")
                     
                 # Compare the coordinates of the scanned tag with the target room coordinates
