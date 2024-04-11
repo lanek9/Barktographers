@@ -7,35 +7,24 @@
   <!-- MAP -->
   <node name="map_server" pkg="map_server" type="map_server" args=" $(find camera_test)/maps/hallway7.yaml" /> 
   
-   
-  <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_odom_broadcaster" args="-0.2761470377445221 0.9184482097625732 0.0034046173095703125 0 0 0  map odom 10" /> -->
- 
- 
- <node pkg="tf2_ros" type="static_transform_publisher" name="camera_to_base" args="0 0 0 0 0 0  map camera_link" /> -->
- 
- <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base_link" args="-0.2761470377445221 0.9184482097625732 0.0034046173095703125 0 0 0  odom base_link" /> -->
- 
- 
-  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera" args="0 0 0.25 0 0 0  camera_link base_link" />   <!--move base link tf -->
-  
- <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="camera_to_base" args="-0.275 0.91555 0.25 0 0 0  base_link camera_link" />   <!move camera link tf -->
- 
- <!--
-  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_to_map" args="0 0 0 0 0 0  map camera_link" /> -->
+
+
+<!-- Transformation from odom to base_link -->
+<node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base" args="0 0 0 0 0 0 odom base_link" /> 
+
+
+
+
  
   <!-- Load the URDF model -->
   <param name="robot_description" command="cat $(find camera_test)/urdf/dog.urdf" />
-
-  <!-- Publish the robot's joint state 
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> 
-  -->
   
-   <!-- Dynamic transform 
-  <node name="Dynamic" pkg="bringup" type="dynamic_link_camera" respawn="false" output="screen"/> -->
 
 
-  <!-- URDF 
-  <include file="$(find bringup)/robot_description/launch/description.launch"/>  -->
+
+  <!-- Publish the robot's joint state -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> 
+  
 
 
   <!-- Rviz
@@ -50,130 +39,76 @@
     <arg name="room_number" default="1" />   <!-- set room number goal room_number:=2 -->
 	
 	
-<!-- Path Plan 4 is current to read from JSON file -->	
+  <!-- Path Plan 4 is current to read from JSON file -->	
   <node pkg="camera_test" type="plan_path4.py" name="plan_path4" output="screen" respawn="true">
         <!-- Pass the room number as a parameter -->
         <param name="room_number" value="$(arg room_number)" />
   </node>
   
   
+  
+  
+  <!-- Nodes -->
+  
+  
+
+<!-- Transformation from base_link to camera_link 
+
+<node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera" args="-0.23 0.004 0.025 0 0 0 base_link camera_link" /> -->
+
+<!--
+  <node name="urdf_loader" pkg="camera_test" type="urdf_loader.py" output="screen"/> -->
+
+    <!-- Run the URDF updater node 
+  <node name="urdf_updater" pkg="camera_test" type="urdf_update_location.py" output="screen"/> -->
+
+
   <!--
   <node pkg="camera_test" type="fake_odom_pub.py" name="fake_odom_pub" output="screen" respawn="true"/> uncomment to test path planning when camera not plugged in -->
   
+
+  <node pkg="camera_test" type="pose_test2.py" name="pose_test2" ns="node4" output="screen" respawn="true"/> 
+
+  <!--
+  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco_fullsetup" ns="node1" output="screen" respawn="true"/> 
+  -->
+
+
+  <!--
+  <node pkg="camera_test" type="pose_estimator2.py" name="pose_estimator2" ns="node2" output="screen" respawn="true"/>  -->
   
-  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco_fullsetup" output="screen" respawn="true"/> 
   
-  <node pkg="camera_test" type="camera_transform.py" name="camera_transform" output="screen" respawn="true"/> 
+  <node pkg="camera_test" type="qr_code_scanner.py" name="pose_test" ns="node3" output="screen" respawn="true"/> 
+  
+  <!--
+  <node pkg="camera_test" type="camera_transform.py" name="camera_transform" output="screen" respawn="true"/>  -->
   
   <node pkg="camera_test" type="object_distance.py" name="object_distance" output="screen" respawn="true"/> 
   
-    <rosparam param="/rtabmap/rtabmap/Grid/MaxObstacleHeight">1.5</rosparam>
-    <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.45</rosparam>
-
   
-  <!-- Localization 
-  <node name="Localization" pkg="bringup" type="localize" respawn="false" output="screen"/> -->
+    <!-- set max obstacle height, min ground height, erode obstacle cells for RTAB MAP -->
+  <rosparam param="/rtabmap/rtabmap/Grid/MaxObstacleHeight">1.5</rosparam>   
+  <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.45</rosparam>
+  <rosparam param="/rtabmap/rtabmap/GridGlobal">true</rosparam>
+  
+
+
+<!--
+  <arg name="localization"      default="false"/>
+  <arg     if="$(arg localization)" name="rtabmap_args"  default=""/>
+  <arg unless="$(arg localization)" name="rtabmap_args"  default="delete_db_on_start"/>
+
+  <node name="rtabmap" pkg="rtabmap_ros" type="rtabmap" output="screen" args="$(arg rtabmap_args)">
+
+    <param if="$(arg localization)" name="Mem/IncrementalMemory" type="string" value="false"/>
+    <param if="$(arg localization)" name="Mem/InitWMWithAllNodes" type="string" value="true"/>
+  </node> -->
+
+
 
   <!-- Move base -->
 	<include file="$(find navigation)/launch/move_base.launch"/>
 
-
-<!-- amcl localization test -->
-  <node pkg="amcl" type="amcl" name="amcl">
-    <param name="min_particles" value="100"/>
-    <param name="max_particles" value="2000"/>
-    <param name="initial_pose_x" value="0.0"/>
-    <param name="initial_pose_y" value="0.0"/>
-    <param name="initial_pose_a" value="0.0"/>
-    <param name="odom_frame_id" value="odom"/>
-    <param name="base_frame_id" value="base_link"/>
-    <param name="global_frame_id" value="map"/>
-  </node> 
-  
-  <!--
-  <node name="amcl" pkg="amcl" type="amcl">
-        <! Publish laser scan data from Realsense --> <!--
-        <remap from="scan" to="/realsense_camera/scan"/>
-
-        <! Map configuration --> <!--
-        <param name="odom_frame_id" value="odom"/>
-        <param name="base_frame_id" value="base_link"/>
-        <param name="global_frame_id" value="map"/>
-        <param name="transform_tolerance" value="0.1"/>
-
-        <! AMCL Parameters --> <!--
-        <param name="min_particles" value="100"/>
-        <param name="max_particles" value="500"/>
-        <param name="kld_err" value="0.05"/>
-        <param name="update_min_d" value="0.05"/>
-        <param name="update_min_a" value="0.05"/>
-        <param name="resample_interval" value="1"/>
-        <param name="laser_max_beams" value="30"/>
-        <param name="laser_max_range" value="10.0"/>
-        <param name="laser_z_hit" value="0.5"/>
-        <param name="laser_z_short" value="0.05"/>
-        <param name="laser_z_max" value="0.05"/>
-        <param name="laser_z_rand" value="0.5"/>
-        <param name="laser_sigma_hit" value="0.2"/>
-        <param name="laser_lambda_short" value="0.1"/>
-        <param name="laser_likelihood_max_dist" value="2.0"/>
-        <param name="odom_alpha1" value="0.2"/>
-        <param name="odom_alpha2" value="0.2"/>
-        <param name="odom_alpha3" value="0.2"/>
-        <param name="odom_alpha4" value="0.2"/>
-        <param name="laser_model_type" value="likelihood_field"/>
-  </node> -->
-
-  <!-- Simple Goal
-	<include file="$(find simple_navigation_goals)/launch/movebase_seq.launch"/>  -->
-
-  <!-- Image processing 
-  <node name="Image_process" pkg="bringup" type="image_detect" respawn="false" output="screen"/>
-
-
-  <! Darknet ROS 
-	<include file="$(find darknet_ros)/launch/darknet_ros.launch"/>  -->
-	
-	
-	
-	<!--
-	<include file="$(find camera_test)/launch/rtab_test.launch">
-        <arg name="args" value="delete_db_on_start"/>
-        <arg name="rgb_topic" value="/camera/color/image_raw"/>
-        <arg name="depth_topic" value="/camera/aligned_depth_to_color/image_raw"/>
-        <arg name="camera_info_topic" value="/camera/color/camera_info"/>
-        <arg name="depth_camera_info_topic" value="/camera/depth/camera_info"/>
-        <arg name="rtabmapviz" value="false"/>
-        <arg name="rviz" value="false"/>
-    </include>
-
-
-
-    <include file="$(find robot_localization)/launch/ukf_template.launch"/>
-    <param name="/ukf_se/frequency" value="300"/>
-    <param name="/ukf_se/base_link_frame" value="camera_link"/>
-    <param name="/ukf_se/odom0" value="rtabmap/odom"/>
-    <rosparam param="/ukf_se/odom0_config">[true,true,true,
-                                            true,true,true,
-                                            true,true,true,
-                                            true,true,true,
-                                            true,true,true]
-    </rosparam>
-    <param name="/ukf_se/odom0_relative" value="true"/>
-    <param name="/ukf_se/odom0_pose_rejection_threshold" value="10000000"/>
-    <param name="/ukf_se/odom0_twist_rejection_threshold" value="10000000"/>
-
-    <param name="/ukf_se/imu0" value="/imu/data"/>
-    <rosparam param="/ukf_se/imu0_config">[false, false, false,
-                                           true,  true,  true,
-                                           true,  true,  true,
-                                           true,  true,  true,
-                                           true,  true,  true]
-    </rosparam>
-    <param name="/ukf_se/imu0_differential" value="true"/>
-    <param name="/ukf_se/imu0_relative" value="false"/>
-    <param name="/ukf_se/use_control" value="false"/>
-    <! <param name="/ukf_se/odom0_config" value="{true,true,true,}"/>  -->
 	
 	
 </launch>
