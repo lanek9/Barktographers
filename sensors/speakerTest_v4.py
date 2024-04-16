@@ -40,18 +40,23 @@ GPIO.setup(ground4, GPIO.OUT, initial =GPIO.LOW)
 # ---------------------- SPEAKER SETUP ------------------------
 # Define GPIO pins for picospeaker
 lSpeak = 14  # Assigned according to GPIO numbering
-rSpeak = 15
+rSpeak = 14
+cSpeak = 15
 
 # Set pin to be an output and set initial value to low (off)
 GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
 GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
+GPIO.setup(cSpeak, GPIO.OUT, initial =GPIO.LOW) 
 
 global lPicoSpeak
 global rPicoSpeak
+global cPicoSpeak
 freqL = 261 # middle C
-freqR = 175 # F below middle C
+freqR = 130.81 # C below middle C
+freqC = 1960.0 # G below middle C
 lPicoSpeak=GPIO.PWM(lSpeak,freqL)
 rPicoSpeak=GPIO.PWM(rSpeak,freqR)
+cPicoSpeak=GPIO.PWM(cSpeak,freqC)
 
 
 while True: # Run forever
@@ -106,66 +111,66 @@ while True: # Run forever
   rPicoSpeak.stop(50)
   sleep(1.5)
   
-   # ----------- Both R and L --------------
+  # ----------- Both R and L --------------
   print('Both')
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+  
+  lPicoSpeak.start(50)   
+  lPicoSpeak.ChangeFrequency(freqL)
   sleep(.25) 
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
+  lPicoSpeak.stop(50)
   sleep(.08)
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+  
+  lPicoSpeak.start(50)   
+  lPicoSpeak.ChangeFrequency(freqL)
   sleep(.25) 
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
+  lPicoSpeak.stop(50)
   sleep(.08)
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+  
+  lPicoSpeak.start(50)   
+  lPicoSpeak.ChangeFrequency(freqL)
   sleep(.25) 
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off 
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
+  lPicoSpeak.stop(50)
   sleep(.08)
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+  
+  lPicoSpeak.start(50)   
+  lPicoSpeak.ChangeFrequency(freqL)L)
   sleep(.25) 
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
+  lPicoSpeak.stop(50)
   sleep(.08)
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-  sleep(.25) 
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
-  sleep(1.5)
- 
-# ------------- CENTER -----------------
+  
+  lPicoSpeak.start(50)   
+  lPicoSpeak.ChangeFrequency(freqL)
+  sleep(.25)
+  lPicoSpeak.stop(50)
+  
+  # ----------- Center ------------
   print('Center')
-  GPIO.output(rmBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(lmBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
- 
-  rPicoSpeak.stop(50)
-  lPicoSpeak.start(50)
-  lPicoSpeak.ChangeFrequency(freqL)
-  sleep(0.5)
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
-  lPicoSpeak.stop(50)
-  sleep(0.5)
-  rPicoSpeak.stop(50)
-  lPicoSpeak.start(50)
-  lPicoSpeak.ChangeFrequency(freqL)
-  sleep(0.5)
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
-  lPicoSpeak.stop(50)
-  sleep(0.5)
-  rPicoSpeak.stop(50)
-  lPicoSpeak.start(50)
-  lPicoSpeak.ChangeFrequency(freqL)
-  sleep(0.5)
+  
+  cPicoSpeak.start(50)   
+  cPicoSpeak.ChangeFrequency(freqC)
+  sleep(.5) 
+  cPicoSpeak.stop(50)
+  sleep(.1)
+  cPicoSpeak.start(50)   
+  cPicoSpeak.ChangeFrequency(freqC)
+  sleep(.5) 
+  cPicoSpeak.stop(50)
+  sleep(.1)
+  cPicoSpeak.start(50)   
+  cPicoSpeak.ChangeFrequency(freqC)
+  sleep(.5) 
+  cPicoSpeak.stop(50)
+  sleep(.1)
+  cPicoSpeak.start(50)   
+  cPicoSpeak.ChangeFrequency(freqC)
+  sleep(.5) 
+  cPicoSpeak.stop(50)
+  sleep(.1)
+  cPicoSpeak.start(50)   
+  cPicoSpeak.ChangeFrequency(freqC)
+  sleep(.5) 
+  cPicoSpeak.stop(50)
+  sleep(.1)
 
  # Turn off buzzers and picospeakers
   GPIO.output(rmBuzz, GPIO.LOW) # Turn off
