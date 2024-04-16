@@ -1,3 +1,6 @@
+# Tests pico speaker patterns for left, right, both left and right, and center
+
+
 # sudo apt-get install python-rpi.gpio python3-rpi.gpio
 # sudo apt install python3-gpiozero
 # To install python3 gpio library
@@ -40,12 +43,10 @@ GPIO.setup(ground4, GPIO.OUT, initial =GPIO.LOW)
 # ---------------------- SPEAKER SETUP ------------------------
 # Define GPIO pins for picospeaker
 lSpeak = 14  # Assigned according to GPIO numbering
-rSpeak = 14
 cSpeak = 15
 
 # Set pin to be an output and set initial value to low (off)
 GPIO.setup(lSpeak, GPIO.OUT, initial =GPIO.LOW)
-GPIO.setup(rSpeak, GPIO.OUT, initial =GPIO.LOW) 
 GPIO.setup(cSpeak, GPIO.OUT, initial =GPIO.LOW) 
 
 global lPicoSpeak
@@ -53,14 +54,14 @@ global rPicoSpeak
 global cPicoSpeak
 freqL = 261 # middle C
 freqR = 130.81 # C below middle C
-freqC = 196.0 # G below middle C
+freqB = 174.6 # F below middle C
+freqC = 392 # G above middle C
 lPicoSpeak=GPIO.PWM(lSpeak,freqL)
-rPicoSpeak=GPIO.PWM(rSpeak,freqR)
 cPicoSpeak=GPIO.PWM(cSpeak,freqC)
 
 
 while True: # Run forever
-  rPicoSpeak.stop(50)
+  cPicoSpeak.stop(50)
   lPicoSpeak.stop(50)
 
  # ------------- LEFT -----------------
@@ -87,61 +88,62 @@ while True: # Run forever
 # ------------- RIGHT -----------------
   print("Right")
    
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
+  lPicoSpeak.start(50)
+  lPicoSpeak.ChangeFrequency(freqR)
   sleep(.2) 
-  rPicoSpeak.stop(50)
+  lPicoSpeak.stop(50)
   sleep(.1)
  
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
+  lPicoSpeak.start(50)
+  lPicoSpeak.ChangeFrequency(freqR)
   sleep(.55) 
-  rPicoSpeak.stop(50)
+  lPicoSpeak.stop(50)
   sleep(.1)
  
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
+  lPicoSpeak.start(50)
+  lPicoSpeak.ChangeFrequency(freqR)
   sleep(.2) 
-  rPicoSpeak.stop(50)
+  lPicoSpeak.stop(50)
   sleep(.1)
  
-  rPicoSpeak.start(50)
-  rPicoSpeak.ChangeFrequency(freqR)
+  lPicoSpeak.start(50)
+  lPicoSpeak.ChangeFrequency(freqR)
   sleep(.55) 
-  rPicoSpeak.stop(50)
+  lPicoSpeak.stop(50)
   sleep(1.5)
   
   # ----------- Both R and L --------------
   print('Both')
   
   lPicoSpeak.start(50)   
-  lPicoSpeak.ChangeFrequency(freqL)
+  lPicoSpeak.ChangeFrequency(freqB)
   sleep(.25) 
   lPicoSpeak.stop(50)
   sleep(.08)
   
   lPicoSpeak.start(50)   
-  lPicoSpeak.ChangeFrequency(freqL)
+  lPicoSpeak.ChangeFrequency(freqB)
   sleep(.25) 
   lPicoSpeak.stop(50)
   sleep(.08)
   
   lPicoSpeak.start(50)   
-  lPicoSpeak.ChangeFrequency(freqL)
+  lPicoSpeak.ChangeFrequency(freqB)
   sleep(.25) 
   lPicoSpeak.stop(50)
   sleep(.08)
   
   lPicoSpeak.start(50)   
-  lPicoSpeak.ChangeFrequency(freqL)L)
+  lPicoSpeak.ChangeFrequency(freqB)
   sleep(.25) 
   lPicoSpeak.stop(50)
   sleep(.08)
   
   lPicoSpeak.start(50)   
-  lPicoSpeak.ChangeFrequency(freqL)
+  lPicoSpeak.ChangeFrequency(freqB)
   sleep(.25)
   lPicoSpeak.stop(50)
+  sleep(1.5)
   
   # ----------- Center ------------
   print('Center')
@@ -179,6 +181,6 @@ while True: # Run forever
   GPIO.output(lBuzz, GPIO.LOW) # Turn off
  
   lPicoSpeak.stop(50)
-  rPicoSpeak.stop(50)
+  cPicoSpeak.stop(50)
  
   sleep(1.5)
