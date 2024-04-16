@@ -53,7 +53,7 @@ global rPicoSpeak
 global cPicoSpeak
 freqL = 261 # middle C
 freqR = 130.81 # C below middle C
-freqC = 1960.0 # G below middle C
+freqC = 196.0 # G below middle C
 lPicoSpeak=GPIO.PWM(lSpeak,freqL)
 rPicoSpeak=GPIO.PWM(rSpeak,freqR)
 cPicoSpeak=GPIO.PWM(cSpeak,freqC)
