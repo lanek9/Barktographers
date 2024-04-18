@@ -28,8 +28,8 @@ if __name__ == '__main__':
   main()
 
 
-
-if min_distance < 0.4
-  print('min distance is:',min_distance)
-
-sleep(1)
+while True:
+  if min_distance < 0.4
+    print('min distance is:',min_distance)
+  
+  sleep(1)
