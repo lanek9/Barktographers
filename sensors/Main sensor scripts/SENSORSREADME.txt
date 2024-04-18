@@ -1,8 +1,10 @@
 Last Updated: 18 April 2024
 
 Explanation of scripts
-  sensorRL_v1.py - script to run, BOTH IR sensors, alerts right, left, and both R and L with picospeakers and buzzers
-  sensorRL_Test_v1.py - runs
+  sensorRL_v1.py - script to run, BOTH IR sensors, alerts right, left, and both R and L obstacles with audio and haptic
+  sensorRL_Test_v1.py - runs right,left, and center buzzers and picospeakers WITHOUT IR
+  centerTest.py - test script for pulling the min_distance_in_ROI_meters variable
+  sensorCenter_v1.py - runs object detection for center with audio and haptic
 
 Explanation of variables for user haptic and audio feedback
 
