@@ -5,6 +5,13 @@
 # sudo apt install python3-gpiozero
 # To install python3 gpio library
 
+# Script for center obstacle detection
+# Draws info from object_distance.py
+
+# sudo apt-get install python-rpi.gpio python3-rpi.gpio
+# sudo apt install python3-gpiozero
+# To install python3 gpio library
+
 import rospy
 from std_msgs.msg import Float32
 
@@ -12,24 +19,6 @@ import RPi.GPIO as GPIO # Import Raspberry Pi GPIO library
 from time import sleep # Import the sleep function from the time module
 from gpiozero import MCP3008 # Import MCP3008 library
 
-# ------------- SETUP FOR PULLING OBJECT DISTANCE -------------
-# Define a callback function to handle incoming messages
-def distance_callback(msg):
-  # Function will be called whenever a new message is received
-  min_distance = msg.data
-  print("Min center distanceL",min_distance)
-
-def main():
-  rospy.init_node('distance_subscriber') # Initialize ROS node
-  rospy.Subscriber('min_distance_in_roi_meters', Float32, distance_callback)
-  rospy.spin()
-
-if __name__ == '__main__':
-  main()
-
-# ---------------------- IR SENSOR SETUP ----------------------
-sensorR = MCP3008(0)
-sensorL = MCP3008(1)
 
 # ---------------------- BUZZER SETUP -------------------------
 
@@ -77,53 +66,60 @@ freqC = 392 # G above middle C
 lPicoSpeak=GPIO.PWM(lSpeak,freqL)
 cPicoSpeak=GPIO.PWM(cSpeak,freqC)
 
+cPicoSpeak.stop(50)
+lPicoSpeak.stop(50)
 
-while True: # Run forever
-  cPicoSpeak.stop(50)
-  lPicoSpeak.stop(50)
- 
-# ------------- CENTER -----------------
-  print('Center')
-# Integrating Intel camera, if an obstacle is within 0.4m alert that there is a center obstacle
-# If min_distance < 0.4
-  GPIO.output(rmBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(lmBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(rBuzz, GPIO.HIGH) # Turn on
-  GPIO.output(lBuzz, GPIO.HIGH) # Turn on
- 
-  cPicoSpeak.start(50)   
-  cPicoSpeak.ChangeFrequency(freqC)
-  sleep(.5) 
-  cPicoSpeak.stop(50)
-  sleep(.1)
-  cPicoSpeak.start(50)   
-  cPicoSpeak.ChangeFrequency(freqC)
-  sleep(.5) 
-  cPicoSpeak.stop(50)
-  sleep(.1)
-  cPicoSpeak.start(50)   
-  cPicoSpeak.ChangeFrequency(freqC)
-  sleep(.5) 
-  cPicoSpeak.stop(50)
-  sleep(.1)
-  cPicoSpeak.start(50)   
-  cPicoSpeak.ChangeFrequency(freqC)
-  sleep(.5) 
-  cPicoSpeak.stop(50)
-  sleep(.1)
-  cPicoSpeak.start(50)   
-  cPicoSpeak.ChangeFrequency(freqC)
-  sleep(.5) 
-  cPicoSpeak.stop(50)
-  sleep(.1)
+class centerTestNode:
+    def __init__(self):
+	# Initialize ROS node
+        rospy.init_node('centerTest', anonymous=True)
+        
+        # Subscriber to depth image topic
+        self.center_subscriber = rospy.Subscriber('/object_distance', Float32, self.distance_callback)
+        
+        
+        # Log initialization message
+        rospy.loginfo("Center test node has started")
 
- # Turn off buzzers and picospeakers
-  GPIO.output(rmBuzz, GPIO.LOW) # Turn off
-  GPIO.output(lmBuzz, GPIO.LOW) # Turn off
-  GPIO.output(rBuzz, GPIO.LOW) # Turn off
-  GPIO.output(lBuzz, GPIO.LOW) # Turn off
+    # ------------- SETUP FOR PULLING OBJECT DISTANCE -------------
+    # Define a callback function to handle incoming messages
+    def distance_callback(self, msg):
+        min_distance = msg.data
+        # print("Min center distance", min_distance)
+
+        #while True:
+        rospy.loginfo(f'{min_distance:.2f} meters')
+        #print('This loop is running')
+  
+        if min_distance < 0.35:
+            rospy.loginfo(f'Center Object Detected at: {min_distance:.3f} meters')
+            rospy.loginfo('BUZZERS AND SPEAKERS ACTIVATED')
+            
+            GPIO.output(rmBuzz, GPIO.HIGH) # Turn on
+            GPIO.output(lmBuzz, GPIO.HIGH) # Turn on
+            GPIO.output(rBuzz, GPIO.HIGH) # Turn on
+            GPIO.output(lBuzz, GPIO.HIGH) # Turn on
  
-  lPicoSpeak.stop(50)
-  cPicoSpeak.stop(50)
+            cPicoSpeak.start(50)   
+            cPicoSpeak.ChangeFrequency(freqC)
+
+        else:
+ 	    # Turn off buzzers and picospeakers
+            GPIO.output(rmBuzz, GPIO.LOW) # Turn off
+            GPIO.output(lmBuzz, GPIO.LOW) # Turn off
+            GPIO.output(rBuzz, GPIO.LOW) # Turn off
+            GPIO.output(lBuzz, GPIO.LOW) # Turn off
  
-  sleep(1.5)
+            lPicoSpeak.stop(50)
+            cPicoSpeak.stop(50)
+  
+        #    sleep(1)
+
+if __name__ == '__main__':
+    centerTest_node = centerTestNode()
+    try:
+        rospy.spin()
+    except rospy.ROSInterruptException:
+        rospy.loginfo("center test node shut down.")
+ 
+
