@@ -29,6 +29,9 @@ if __name__ == '__main__':
 
 
 while True:
+
+  print(min_distance)
+  
   if min_distance < 0.4
     print('min distance is:',min_distance)
   
