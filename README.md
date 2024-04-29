@@ -62,7 +62,8 @@ ME Senior Design Barktographers Project - Software Repo
 
 
 
-
+> [!WARNING]
+> Change all file path locations in the scripts to the correct file path or the scripts will crash and throw multiple errors
 
 
 
