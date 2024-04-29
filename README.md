@@ -33,7 +33,9 @@ ME Senior Design Barktographers Project - Software Repo
 
 ### ArUco Tag Generation ###
 
-* ArUco Tag is listed in /Barktographers/camera_test/json/aruco_tags_info.json - the coordinates are found running the path_planning.launch and echoing the /clicked_point topic in RVIZ, placing the published point where you want the tag in the environment and updating the coordinates from that topic in the json file
+> [!NOTE]
+> ArUco Tag is listed in /Barktographers/camera_test/json/aruco_tags_info.json - the coordinates are found running the path_planning.launch and echoing the /clicked_point topic in RVIZ, placing the published point where you want the tag in the environment and updating the coordinates from that topic in the json file
+
 
 * The tags are in /Barktographers/camera_test/aruco_tags
   
