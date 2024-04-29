@@ -170,12 +170,13 @@ ip a
 ```
 
 * On laptop - ping Pi to see if it is connected to network (look for data being transmitted after following command)
+* the IP address may be different - change to IP that prints when running ip a command
 ```  
 ping 192.168.1.120
 ```
 * ssh into the Pi via laptop
 ```  
-ssh ubuntu@192.168.1.120
+ssh barktographers@192.168.1.120
 ```
 ```  
 barktographers
@@ -207,29 +208,57 @@ export ROS_IP=192.168.1.154
 source /opt/ros/noetic/setup.bash
 ```
 ```
-source /home/ubuntu/catkin_ws/devel/setup.bash
+source /home/barktographers/catkin_ws/devel/setup.bash
 ```
 * Launch RealSense Camera
 ```
 cd catkin_ws
 ```
+* Room_number argument can be changed based on the destination goal - room ids, coordinates, and descriptions are in /Barktographers/camera_test/json/aruco_tags_info.json
 ```
-roslaunch realsense2_camera rs_camera.launch enable_color:=true enable_depth:=true filters:=pointcloud align_depth:=true enable_pointcloud:=true
+roslaunch camera_test path_planning.launch room_number:=3
 ```
 
 
 #### LAPTOP TERMINAL ####
 ```
-rviz
+rosrun rviz rviz -d /home/barktographers/catkin_ws/srcBarktographers/camera_test/rviz/real_time.rviz
 ```  
 * Under displays
 
-  Fixed Frame - select camera_link
+  Original Map - the loaded 2D Map from the /map topic
+
+  Local Plan - Local plan in green from /move_base/TrajectoryPlannerROS/local_plan
   
-  add Image - select image topic /camera/color/image_raw 
+  Global Plan - Global plan in blue from /move_base/TrajectoryPlannerROS/global_plan 
   
-  add PointCloud2 - topic /camera/depth/color/points
-  
+  Nav Plan - Planned path from start point to goal input in red from /move_base/NavfnROS/plan
+
+  Robot Model - from the loaded URDF
+
+  Robot Footprint - from /move_base/local_costmap/footprint   - found in /catkin_ws/src/Barktographers/camera_test/config/costmap_common_params.yaml
+
+  Local Cost Map - from /move_base/local_costmap/costmap - shows local cost map around the robot in magenta and light blue
+
+  Global Cost Map - from /move_base/global_costmap/costmap - shows the global cost map with an inflation buffer along the black occupied cells
+
+  RGB Image - from /camera/color/image_raw - shows the color RGB stream from the RealSense
+
+  Depth Image - from /camera/depth/image_rect_raw - shows the original depth image from the RealSense in grayscale
+
+  Aruco Scan - from /annotated_image - shows the RGB image but will show the detected ArUco tag when it comes in to frame with the axis, ID # and distance it is away from the camera (from detect_aruco.py)
+
+  Object Distance - from /camera/depth/overlay - shows the colorized depth image with object detection and displays the object distance in inches on the image (from object_distance.py)
+
+  Real Time Map - from /rtabmap/octomap_grid - shows the current real time map from the RealSense stream
+
+  RTAB Occupancy Grid - from /rtabmap/octomap_binary - shows the occupancy grid in voxels
+
+  RTAP Map Cloud - from /rtabmap/mapData - shows the color occupancy grid from the RealSense
+
+  Marker - from /node4/aruco_markers - shows a red arrow to help see where the estimated pose is being placed when working on localization using the ArUco tags (from pose_test2.py)
+
+  Point Cloud - from /camera/depth/color/points - shows the point cloud from the RealSense camera stream
 
 ## Run RealSense on Laptop Only ##
 
@@ -240,11 +269,11 @@ rviz
 cd catkin_ws
 ```
 ```  
-roslaunch realsense2_camera opensource_tracking.launch
+roslaunch camera_test path_planning.launch room_number:=3
 ```
-* additional terminal
+* additional terminal to monitor specific node prints/warnings/errors
 ```
-rosrun tf static_transform_publisher 0 0 0 0 0 0 odom map 100
+rosrun swri_console swri_console	
 ```  
 
 
