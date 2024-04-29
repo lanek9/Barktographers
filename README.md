@@ -164,6 +164,9 @@ catkin_make
 
 * Once logged into Pi, connect to WiFi network
 
+> [!IMPORTANT]
+> Laptop and Raspberry Pi MUST be on same WiFi network
+
 * On Pi, check network configuration
 ```
 ip a
