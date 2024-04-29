@@ -44,7 +44,7 @@ ME Senior Design Barktographers Project - Software Repo
   cd /home/barktographers/catkin_ws/src/Barktographers/camera_test/scripts
   ```
   ```
-  python3 camera_test generate_aruco.py
+  python3 generate_aruco.py
   ```
 * will generate the tags in the output_folder defined in the script
 
@@ -63,6 +63,8 @@ ME Senior Design Barktographers Project - Software Repo
 
 
 
+> [!WARNING]
+> Change all file path locations in the scripts to the correct file path or the scripts will crash and throw multiple errors
 
 
 
