@@ -278,6 +278,6 @@ rosrun swri_console swri_console
 
 
 
-
+* more detailed run operations are in develop
 
 
