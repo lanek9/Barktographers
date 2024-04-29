@@ -23,6 +23,19 @@ def main():
     config.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
     config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
 
+    camera_matrix = np.array([
+            [380.773284912109, 0, 318.193115234375],
+            [0, 379.7900390625, 238.795227050781],
+            [0, 0, 1]
+        ], dtype=np.float32)
+    dist_coeffs = np.array([-0.0563062429428101, 0.0664431601762772, 
+                                     -0.00116475310642272, -0.00079997256398, 
+                                     -0.0207314174622297], dtype=np.float32)
+        
+        # ArUco marker size in meters and offset correction from Script 1
+    marker_length = 0.09525
+    offset_correction = 0.0762    #0.0254
+
     # Start streaming from RealSense
     pipeline.start(config)
 
@@ -45,21 +58,18 @@ def main():
             corners, ids, rejectedImgPoints = cv2.aruco.detectMarkers(color_image, aruco_dict, parameters=aruco_params)
 
             if ids is not None:
-                for i, tag_id in enumerate(ids.flatten()):
-                    tag_id_str = str(tag_id)
-                    if tag_id_str in metadata:
-                        tag_metadata = metadata[tag_id_str]
-                        print(f"Detected tag {tag_id} with metadata: {tag_metadata}")
+                # Draw detected markers
+                cv2.aruco.drawDetectedMarkers(color_image, corners, ids)
 
-                        # Draw detected markers and their ID
-                        cv2.aruco.drawDetectedMarkers(color_image, corners, ids)
-
-                        # Display the metadata
-                        corner = corners[i][0]
-                        top_left = tuple(corner[0].astype(int))
-                        cv2.putText(color_image, f"ID: {tag_id}, Desc: {tag_metadata['description']}", top_left, cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2)
-            else:
-                print("No ArUco tags detected.")
+                # Estimate poses of each marker and draw the axes
+                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(corners, marker_length, camera_matrix, dist_coeffs)
+                for i, (rvec, tvec) in enumerate(zip(rvecs, tvecs)):
+                    cv2.drawFrameAxes(color_image, camera_matrix, dist_coeffs, rvec, tvec, marker_length * 0.5)
+                    distance_meters = np.linalg.norm(tvec) - offset_correction
+                    distance_inches = distance_meters * 39.3701
+                    cv2.putText(color_image, f"ID {ids[i][0]} Dist: {distance_inches:.2f}in", 
+                            (int(corners[i][0][0][0]), int(corners[i][0][0][1]) - 15), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
 
             # Display the resulting frame
             cv2.imshow('RealSense', color_image)

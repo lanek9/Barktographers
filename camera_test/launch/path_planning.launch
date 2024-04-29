@@ -5,12 +5,12 @@
   <include file="$(find realsense2_camera)/launch/opensource_tracking.launch" />
   
   <!-- MAP -->
-  <node name="map_server" pkg="map_server" type="map_server" args=" $(find camera_test)/maps/hallway7.yaml" /> 
+  <node name="map_server" pkg="map_server" type="map_server" args=" $(find camera_test)/maps/hallway7_2.yaml" /> 
   
 
 
-<!-- Transformation from odom to base_link -->
-<node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base" args="0 0 0 0 0 0 odom base_link" /> 
+<!-- Transformation from odom to base_link 
+<node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base" args="0 0 0 0 0 0 odom base_link" />  -->
 
 
 
@@ -52,7 +52,9 @@
   
   
 
-<!-- Transformation from base_link to camera_link 
+<!-- Transformation from base_link to camera_link -->
+
+<!--
 
 <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera" args="-0.23 0.004 0.025 0 0 0 base_link camera_link" /> -->
 
@@ -66,19 +68,19 @@
   <!--
   <node pkg="camera_test" type="fake_odom_pub.py" name="fake_odom_pub" output="screen" respawn="true"/> uncomment to test path planning when camera not plugged in -->
   
-
+<!--
   <node pkg="camera_test" type="pose_test2.py" name="pose_test2" ns="node4" output="screen" respawn="true"/> 
-
+-->
   <!--
-  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco_fullsetup" ns="node1" output="screen" respawn="true"/> 
-  -->
+  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco_fullsetup" ns="node1" output="screen" respawn="true"/> -->
+  
 
 
   <!--
   <node pkg="camera_test" type="pose_estimator2.py" name="pose_estimator2" ns="node2" output="screen" respawn="true"/>  -->
   
   
-  <node pkg="camera_test" type="qr_code_scanner.py" name="pose_test" ns="node3" output="screen" respawn="true"/> 
+  <node pkg="camera_test" type="detect_aruco.py" name="detect_aruco" output="screen" respawn="true"/> 
   
   <!--
   <node pkg="camera_test" type="camera_transform.py" name="camera_transform" output="screen" respawn="true"/>  -->
@@ -88,8 +90,19 @@
   
     <!-- set max obstacle height, min ground height, erode obstacle cells for RTAB MAP -->
   <rosparam param="/rtabmap/rtabmap/Grid/MaxObstacleHeight">1.5</rosparam>   
-  <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.45</rosparam>
-  <rosparam param="/rtabmap/rtabmap/GridGlobal">true</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.05</rosparam>
+  <rosparam param="/rtabmap/rtabmap/GridGlobal/Eroded">true</rosparam>
+  <!--<rosparam param="/rtabmap/rtabmap/GridGlobal/OccupancyThr">0.9</rosparam> -->
+  <!--<rosparam param="/rtabmap/rtabmap/Odom/AlignWithGround">true</rosparam> -->
+  <rosparam param="/rtabmap/rtabmap/Odom/Strategy">1</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Odom/MaxFeatures">500</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/LoopClosureThreshold">0.0</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/MaxLoopClosureDistance">10</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/CreateOccupancyGrid">true</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Optimizer/Strategy">0</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Optimizer/Iterations">20</rosparam>
+  <rosparam param="/rtabmap/rtabmap/SURF/HessianThreshold">100</rosparam>
+  
   
 
 

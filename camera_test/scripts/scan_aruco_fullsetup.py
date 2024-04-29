@@ -50,7 +50,7 @@ class ArucoAnnotator:
                     self.scanned_coordinates = np.array(tag_metadata['coordinates'])
                     target_coordinates = np.array(self.metadata[self.target_room_number]['coordinates'])
                     if np.allclose(self.scanned_coordinates, target_coordinates):
-                        rospy.loginfo("Goal Reached: Detected target ArUco tag with matching coordinates.")
+                        rospy.loginfo("GOAL REACHED: Detected target ArUco tag with matching coordinates.")
                     #else:
                         #rospy.loginfo("Goal Not Reached: Detected target ArUco tag, but coordinates do not match.")
                     

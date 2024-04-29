@@ -96,6 +96,7 @@ if __name__ == '__main__':
     try:
         navigator = MoveBaseSeq()
         navigator.move_to_goal()
+        rospy.spin()
     except rospy.ROSInterruptException:
         rospy.loginfo("Navigation interrupted.")
 
