@@ -29,6 +29,9 @@
   <depend>ddynamic_reconfigure</depend>
   <depend>diagnostic_updater</depend>
   <depend>librealsense2</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf_transformations</depend>
   
   <exec_depend>message_generation</exec_depend>
   <exec_depend>roscpp</exec_depend>

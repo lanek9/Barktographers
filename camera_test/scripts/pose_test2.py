@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 
+"""
+Project: Barktographers - Sensor Payload for Robotic Quadruped
+Description: Pose Estimation for Localization additional Testing
+Version 2.0
+Author: Katie Lane - 2023-2024 Senior Design - ERAU ME Robotics
+Date: 2024-04-29
+"""
+
 import rospy
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge, CvBridgeError
@@ -16,14 +24,25 @@ import tf2_ros
 import tf2_geometry_msgs
 import json
 
+"""
+Script to estimate pose of robot using ArUco tags, transforms the coordinate frame from aruco to camera, camera to world
+publishes the transform, and estimated pose as an arrow in RVIZ display as /aruco_markers topic
 
+Script needs follow on work - issues remain in that the camera stream from the RealSense never 
+moves from the original spawn point to that estimated robot pose. Also, the transforms between ArUco tag, 
+RVIZ, and the camera_link need to be revisited - the robot model blinks, appears twisted at the wrong 
+orientation, and flashes between two locations once it has been moved to the estimated pose.
+"""
 
+# Define a function to normalize quaternions, ensuring stable and accurate rotational data.
 def normalize_quaternion(q):
     norm = np.linalg.norm(q)
     if norm == 0:
         return q  # Avoid division by zero
     return q / norm
 
+
+# Implements a moving average filter to smooth out pose estimates over time
 class MovingAverageFilter:
     def __init__(self, window_size=10):
         self.window_size = window_size
@@ -33,7 +52,7 @@ class MovingAverageFilter:
         self.full = False
 
     def add_sample(self, translation, rotation):
-        # Debug: print current buffer index and the sample being added
+        # Add new sample to the buffer for averaging
         print(f"Adding sample to buffer at index {self.index}: {translation}, {rotation}")
         self.translations[self.index, :] = translation
         self.rotations[self.index, :] = rotation
@@ -46,40 +65,50 @@ class MovingAverageFilter:
         if self.full or self.index > 0:
             avg_translation = np.mean(self.translations[:self.index if not self.full else None], axis=0)
             avg_rotation = np.mean(self.rotations[:self.index if not self.full else None], axis=0)
-            # Debug: print computed averages
+            # Print computed averages
             print(f"Computed average translation: {avg_translation}, rotation: {avg_rotation}")
             return avg_translation, avg_rotation
         return np.zeros(3), np.zeros(4)  # Default to zero vectors if no samples
 
-class ArucoMarkerPoseEstimator:
 
+# Handles pose estimation for ArUco markers
+class ArucoMarkerPoseEstimator:
     def __init__(self):
         rospy.loginfo("Initializing PoseEstimator...")
         rospy.init_node('aruco_marker_pose_estimator', anonymous=True)
 
- 
+        # Define Frame Names
         self.camera_frame = "camera_link"  # Frame of the Intel RealSense D455 camera
         self.aruco_frame = "aruco_tag"  # Frame of the ArUco tag
         self.world_frame = "map"  # Frame of the world in RViz
 
-        self.metadata = self.load_metadata('/home/lane/catkin_ws/src/Barktographers/camera_test/json/aruco_tags_info.json')
-        self.camera_calibration_parameters_filename = '/home/lane/catkin_ws/src/Barktographers/camera_test/yaml/calibration_chessboard2.yaml'
+        # Load metadata for ArUco tags
+        self.metadata = self.load_metadata('/home/barktographers/catkin_ws/src/Barktographers/camera_test/json/aruco_tags_info.json')
+        self.camera_calibration_parameters_filename = '/home/barktographers/catkin_ws/src/Barktographers/camera_test/yaml/calibration_chessboard2.yaml'
         self.mtx, self.dist = self.load_camera_calibration()
 
+        # Initialize ROS bridge
         self.bridge = CvBridge()
+
+        # Subscribe to camera image topic
         self.image_sub = rospy.Subscriber("/camera/color/image_raw", Image, self.image_callback)
 
+        # ROS publishers for pose and marker visualization
         self.pose_publisher = rospy.Publisher('aruco_marker_pose', PoseStamped, queue_size=10)
         self.marker_publisher = rospy.Publisher('aruco_markers', Marker, queue_size=10)
 
+        # Initialize TF buffer and listener
         self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
         self.br = tf2_ros.TransformBroadcaster()
+
+        # Initialize moving average filter for smoothing poses
         self.filter = MovingAverageFilter(window_size=5)
 
+        # ArUco parameters
         self.aruco_dictionary_name = cv2.aruco.DICT_6X6_250
         self.aruco_marker_side_length = 0.09525  # meters
-        self.offset_correction = 0.0762
+        #self.offset_correction = 0.0762
 
     def load_metadata(self, json_file):
         rospy.loginfo(f"Attempting to load initial tag positions from {json_file}")
@@ -93,6 +122,7 @@ class ArucoMarkerPoseEstimator:
             rospy.logerr(f"Failed to load initial tag positions: {e}")
             return {}
 
+    # Load camera calibration parameters
     def load_camera_calibration(self):
         try:
             with open(self.camera_calibration_parameters_filename, 'r') as file:
@@ -116,6 +146,8 @@ class ArucoMarkerPoseEstimator:
 
         self.detect_and_publish_aruco_markers(cv_image)
 
+
+    # Detect ArUco markers in the image and publish their pose
     def detect_and_publish_aruco_markers(self, image):
         aruco_dict = cv2.aruco.Dictionary_get(self.aruco_dictionary_name)
         parameters = cv2.aruco.DetectorParameters_create()
@@ -135,13 +167,14 @@ class ArucoMarkerPoseEstimator:
                     self.publish_marker(marker_id, estimated_pose, rvec_euler)
                     self.publish_aruco_transform(tvec[0], rvec[0], marker_id)
 
+    # Convert rotation vector to Euler angles
     def convert_rotation_vector_to_euler(self, rvec):
         r = R.from_rotvec(rvec.reshape(-1))
         euler = r.as_euler('xyz', degrees=True)
         return euler
 
 
-
+    # Get transformation matrix from ArUco tag to camera frame
     def get_transform_matrix_aruco_to_camera(self):
         # Define the rotation matrix to transform from ArUco tag to camera frame
         R_aruco_to_camera = np.array([[1, 0, 0],
@@ -192,6 +225,7 @@ class ArucoMarkerPoseEstimator:
 
         self.br.sendTransform(transform)
 
+    # Broadcast transform from ArUco marker to camera
     def publish_aruco_transform(self, translation, rotation, marker_id):
             t = TransformStamped()
             t.header.stamp = rospy.Time.now()
@@ -209,7 +243,7 @@ class ArucoMarkerPoseEstimator:
             rospy.loginfo(f"Broadcasting TF from {t.header.frame_id} to {t.child_frame_id}")
 
             
-
+    # Publish pose of ArUco marker
     def publish_pose(self, marker_id, translation, euler_angles):
 
         quaternion = self.euler_to_quaternion(*euler_angles)
@@ -256,7 +290,6 @@ class ArucoMarkerPoseEstimator:
         pose_msg.pose.position.x = translation_camera_frame[0]
         pose_msg.pose.position.y = translation_camera_frame[1]
         pose_msg.pose.position.z = translation_camera_frame[2]
-        # Assume the orientation remains unchanged for this example
         pose_msg.pose.orientation.x = filtered_quaternion[0]
         pose_msg.pose.orientation.y = filtered_quaternion[1]
         pose_msg.pose.orientation.z = filtered_quaternion[2]
@@ -272,7 +305,7 @@ class ArucoMarkerPoseEstimator:
         self.broadcast_transform(translation_camera_frame, quaternion)
 
 
-
+    # Convert Euler angles to quaternion
     def euler_to_quaternion(self, roll, pitch, yaw):
         cy = math.cos(yaw * 0.5)
         sy = math.sin(yaw * 0.5)
@@ -290,6 +323,7 @@ class ArucoMarkerPoseEstimator:
 
         return [x, y, z, w]
 
+    # Publish ArUco visualization marker
     def publish_marker(self, marker_id, translation, euler_angles):
         marker_msg = Marker()
         marker_msg.header.frame_id = self.camera_frame
@@ -316,8 +350,6 @@ class ArucoMarkerPoseEstimator:
         self.marker_publisher.publish(marker_msg)
 
 
-
-        
 
 if __name__ == '__main__':
     estimator = ArucoMarkerPoseEstimator()
