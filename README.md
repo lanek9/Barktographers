@@ -1,6 +1,13 @@
 # Barktographers #
 ME Senior Design Barktographers Project - Software Repo
 
+### 2D Map Generation ###
+
+* in catkin_ws/src/realsense-ros-ros1-legacy/realsense2_camera/launch/opensource_tracking.launch - change line 33 <arg name="rtabmapviz" value="false"/>  value to true to launch the RTAB Map Viewer (this zip folder should have been installed during setup and can be found in Releases)
+
+
+
+
 ### Initial Setup ###
 
 * Install RealSense SDK 2.0 (Follow install instructions on site)
