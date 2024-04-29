@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 
+"""
+Project: Barktographers - Sensor Payload for Robotic Quadruped
+Description: Detect Object Distance based on Depth Data
+Version 1.0
+Author: Katie Lane - 2023-2024 Senior Design - ERAU ME Robotics
+Date: 2024-04-29
+"""
+
 import rospy
 import numpy as np
 import cv2  # Import OpenCV
@@ -7,12 +15,17 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import Float32
 from cv_bridge import CvBridge, CvBridgeError
 
+"""
+Script to use RealSense depth image, display the depth image in color, calculate the distance from the
+camera to an object in front of the camera using the depth data and display the distance on the depth image in inches, text in white
+"""
+
 class DepthCalculatorNode:
     def __init__(self):
         # Initialize ROS node
         rospy.init_node('object_distance', anonymous=True)
         
-        # Subscriber to depth image topic
+        # Subscriber to depth image topic - original depth image from RealSense - in grayscale
         self.depth_subscriber = rospy.Subscriber('/camera/depth/image_rect_raw', Image, self.depth_callback)
         
         # Publisher for object distance
@@ -49,17 +62,18 @@ class DepthCalculatorNode:
             roi = cv_image_meters[height//2 - central_height//2:height//2 + central_height//2,
                               width//2 - central_width//2:width//2 + central_width//2]
 
-            # Filter the ROI to ignore values outside a certain range (e.g., 0 to 1.524 meters)
+            # Filter the ROI to ignore values outside a certain range (e.g., 0 to 1.524 meters = 60 inches = 5 ft)
             valid_distances = roi[(roi > 0) & (roi <= 1.524)]
 
             if valid_distances.size > 0:
                 # Find the minimum distance within the ROI and convert it to inches
-                min_distance_in_roi_meters = np.min(valid_distances)
-                min_distance_in_roi_inches = min_distance_in_roi_meters * 39.3701
+                min_distance_in_roi_meters = np.min(valid_distances)  # distance in meters
+                min_distance_in_roi_inches = min_distance_in_roi_meters * 39.3701   # meters converted to inches
 
                 # Define the text to overlay (showing minimum distance in inches)
                 text = f"Object Distance: {min_distance_in_roi_inches:.2f} inches"
                 rospy.loginfo(text)
+
                 # Overlay the text on the colored depth image
                 cv2.putText(cv_depth_image_colored, text, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)  # White color for text
 

@@ -1,114 +1,82 @@
 <?xml version="1.0"?>
 <launch>
+
+  <!-- Launch File to Run Full Camera Setup -->
   
-  
+  <!-- Run the RealSense Launch file -->
   <include file="$(find realsense2_camera)/launch/opensource_tracking.launch" />
+
+
+  <!-- Move Base Launch for Navigation and Path Planning -->
+	<include file="$(find navigation)/launch/move_base.launch"/>
+
   
-  <!-- MAP -->
-  <node name="map_server" pkg="map_server" type="map_server" args=" $(find camera_test)/maps/hallway7.yaml" /> 
+  <!-- MAP - Load 2D Map -->
+  <node name="map_server" pkg="map_server" type="map_server" args=" $(find camera_test)/maps/hallway7_2.yaml" /> 
   
 
-
-<!-- Transformation from odom to base_link -->
-<node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base" args="0 0 0 0 0 0 odom base_link" /> 
-
-
-
-
- 
   <!-- Load the URDF model -->
   <param name="robot_description" command="cat $(find camera_test)/urdf/dog.urdf" />
   
 
-
-
   <!-- Publish the robot's joint state -->
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> 
-  
 
 
-  <!-- Rviz
-  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find camera_test)/rviz/path.rviz" /> -->
-	
+  <!-- Rviz Load the RVIZ Config with all displays needed to visualize all information from the camera -->
   <node type="rviz" name="rviz" pkg="rviz" args="-d $(find camera_test)/rviz/real_time.rviz" />	
 	
+		
+  <!-- Define argument for room number goal - the room numbers can be found in aruco_tags.json as the tag ID numbers -->
+  <arg name="room_number" default="1" />   <!-- set room number goal room_number:=2  as a launch command argument    ex. roslaunch camera_test path_planning.launch room_number:=2 -->
 	
-	
-	
-  <!-- Define argument for room number -->
-    <arg name="room_number" default="1" />   <!-- set room number goal room_number:=2 -->
-	
-	
-  <!-- Path Plan 4 is current to read from JSON file -->	
+
+  
+  <!-- Nodes -->
+
+    <!-- Run path planning node  -->	
   <node pkg="camera_test" type="plan_path4.py" name="plan_path4" output="screen" respawn="true">
         <!-- Pass the room number as a parameter -->
         <param name="room_number" value="$(arg room_number)" />
   </node>
-  
-  
-  
-  
-  <!-- Nodes -->
-  
-  
+   
 
-<!-- Transformation from base_link to camera_link 
-
-<node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera" args="-0.23 0.004 0.025 0 0 0 base_link camera_link" /> -->
-
-<!--
-  <node name="urdf_loader" pkg="camera_test" type="urdf_loader.py" output="screen"/> -->
-
-    <!-- Run the URDF updater node 
-  <node name="urdf_updater" pkg="camera_test" type="urdf_update_location.py" output="screen"/> -->
+  <!-- Pose Estimation for Localization test --> <!--
+  <node pkg="camera_test" type="pose_test2.py" name="pose_test2" output="screen" respawn="true"/> -->
 
 
-  <!--
-  <node pkg="camera_test" type="fake_odom_pub.py" name="fake_odom_pub" output="screen" respawn="true"/> uncomment to test path planning when camera not plugged in -->
-  
-
-  <node pkg="camera_test" type="pose_test2.py" name="pose_test2" ns="node4" output="screen" respawn="true"/> 
-
-  <!--
-  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco_fullsetup" ns="node1" output="screen" respawn="true"/> 
-  -->
+  <!-- Pose Estimator Test --> <!--
+  <node pkg="camera_test" type="pose_estimator2.py" name="pose_estimator2" output="screen" respawn="true"/>  -->
 
 
-  <!--
-  <node pkg="camera_test" type="pose_estimator2.py" name="pose_estimator2" ns="node2" output="screen" respawn="true"/>  -->
+  <!-- Pose Estimator Test --> <!--
+  <node pkg="camera_test" type="scan_aruco_fullsetup.py" name="scan_aruco" output="screen" respawn="true"/>  -->
+  
+
+  <!-- ArUco Tag detection node -->
+  <node pkg="camera_test" type="detect_aruco.py" name="detect_aruco" output="screen" respawn="true"/> 
   
   
-  <node pkg="camera_test" type="qr_code_scanner.py" name="pose_test" ns="node3" output="screen" respawn="true"/> 
-  
-  <!--
-  <node pkg="camera_test" type="camera_transform.py" name="camera_transform" output="screen" respawn="true"/>  -->
-  
+  <!-- Detect object distance based on camera depth data -->
   <node pkg="camera_test" type="object_distance.py" name="object_distance" output="screen" respawn="true"/> 
   
   
-    <!-- set max obstacle height, min ground height, erode obstacle cells for RTAB MAP -->
+
+  <!-- ROS Parameters for RTAB Mapper -->
+
+  <!-- set max obstacle height, min ground height, erode obstacle cells for RTAB MAP -->
   <rosparam param="/rtabmap/rtabmap/Grid/MaxObstacleHeight">1.5</rosparam>   
-  <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.45</rosparam>
-  <rosparam param="/rtabmap/rtabmap/GridGlobal">true</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Grid/MinGroundHeight">0.05</rosparam>
+  <rosparam param="/rtabmap/rtabmap/GridGlobal/Eroded">true</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Odom/Strategy">1</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Odom/MaxFeatures">500</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/LoopClosureThreshold">0.0</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/MaxLoopClosureDistance">10</rosparam>
+  <rosparam param="/rtabmap/rtabmap/RGBD/CreateOccupancyGrid">true</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Optimizer/Strategy">0</rosparam>
+  <rosparam param="/rtabmap/rtabmap/Optimizer/Iterations">20</rosparam>
+  <rosparam param="/rtabmap/rtabmap/SURF/HessianThreshold">100</rosparam>
   
 
-
-<!--
-  <arg name="localization"      default="false"/>
-  <arg     if="$(arg localization)" name="rtabmap_args"  default=""/>
-  <arg unless="$(arg localization)" name="rtabmap_args"  default="delete_db_on_start"/>
-
-  <node name="rtabmap" pkg="rtabmap_ros" type="rtabmap" output="screen" args="$(arg rtabmap_args)">
-
-    <param if="$(arg localization)" name="Mem/IncrementalMemory" type="string" value="false"/>
-    <param if="$(arg localization)" name="Mem/InitWMWithAllNodes" type="string" value="true"/>
-  </node> -->
-
-
-
-  <!-- Move base -->
-	<include file="$(find navigation)/launch/move_base.launch"/>
-
-	
 	
 </launch>
